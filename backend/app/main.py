@@ -19,13 +19,28 @@ app.add_middleware(
     allow_headers=["*"]
 )
 
+
+@app.middleware("http")
+async def add_utf8_charset(request, call_next):
+    response = await call_next(request)
+
+    content_type = response.headers.get("content-type", "")
+
+    if content_type.startswith("application/json"):
+        response.headers["content-type"] = "application/json; charset=utf-8"
+
+    return response
+
+
 @app.get("/")
 def home():
     return {"message": "Hybrid RAG Search Engine is running!"}
 
+
 @app.get("/health")
 def health():
     return {"status": "healthy"}
+
 
 app.include_router(search_router, prefix="/api", tags=["Search"])
 app.include_router(stream_router, prefix="/api", tags=["Streaming"])

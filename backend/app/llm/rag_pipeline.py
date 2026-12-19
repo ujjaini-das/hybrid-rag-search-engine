@@ -3,6 +3,16 @@ from app.storage.reranked_hybrid_search import reranked_hybrid_search
 from app.llm.llm_client import generate_answer
 
 
+def clean_answer(text):
+    if "\u00e2" in text or "\u00c3" in text:
+        try:
+            return text.encode("latin-1").decode("utf-8")
+        except (UnicodeEncodeError, UnicodeDecodeError):
+            return text
+
+    return text
+
+
 def answer_question(query):
 
     retrieved_documents = reranked_hybrid_search(
@@ -39,9 +49,11 @@ Answer the question using ONLY the provided context.
 Rules:
 1. Do not invent facts.
 2. If the context does not contain the answer, say so.
-3. Include source citations like [Source 1] in your answer.
-4. Only cite sources that actually support your statements.
-5. Keep the answer clear and simple.
+3. Cite sources using plain text only, exactly like [Source 1].
+4. Avoid special citation tokens and unusual symbols.
+5. Only cite sources that actually support your statements.
+6. Keep the answer clear and simple.
+7. Use normal English text.
 
 Context:
 {context}
@@ -52,7 +64,7 @@ Question:
 Answer:
 """
 
-    answer = generate_answer(prompt)
+    answer = clean_answer(generate_answer(prompt))
 
     return {
         "question": query,
