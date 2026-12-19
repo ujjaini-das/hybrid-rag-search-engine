@@ -1,0 +1,37 @@
+
+HYBRID RAG SEARCH ENGINE
+EVALUATION RESULTS
+
+1. FAITHFULNESS EVALUATION
+Metric: RAGAS Faithfulness
+Test: Intentionally unsupported answer
+Score: 0.0000
+Result: Unsupported claims detected successfully.
+
+2. ANSWER RELEVANCY EVALUATION
+Metric: RAGAS Answer Relevancy
+Relevant answer score: 1.0000
+Irrelevant answer score: 0.0804
+Result: Relevant answer scored higher.
+
+3. CONTEXT EVALUATION
+Metric: Custom Context Precision and Recall
+Context Precision: 0.8333
+Context Recall: 1.0000
+Result: Retrieval metrics calculated successfully.
+
+4. LATENCY EVALUATION
+Question: What is FastAPI and how does it work?
+End-to-End Latency: 1.74 seconds
+Sources Returned: 4
+Result: RAG pipeline executed successfully.
+
+5. EVALUATION NOTES
+- RAGAS 0.4.4 used for faithfulness and answer relevancy.
+- Context precision and recall use custom exact-match calculations.
+- Context metrics were tested on sample contexts.
+- Latency represents one test run, not an average or p95.
+- The current evaluation corpus contains only 4 documents/chunks.
+- More data and repeated tests are required for reliable benchmarking.
+
+DAY 28 STATUS: COMPLETED

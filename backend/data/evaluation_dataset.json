@@ -1,0 +1,29 @@
+
+[
+  {
+    "query": "How does FastAPI work?",
+    "relevant_sources": [
+      "data\\sample.html",
+      "data\\sample.txt"
+    ]
+  },
+  {
+    "query": "What is RAG and how does it work?",
+    "relevant_sources": [
+      "data\\sample.md",
+      "data\\sample.txt"
+    ]
+  },
+  {
+    "query": "Explain machine learning and deep learning.",
+    "relevant_sources": [
+      "data\\sample.pdf"
+    ]
+  },
+  {
+    "query": "What is Python used for?",
+    "relevant_sources": [
+      "data\\sample.txt"
+    ]
+  }
+]

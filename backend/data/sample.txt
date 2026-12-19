@@ -1,0 +1,7 @@
+Python is a programming language.
+
+FastAPI is a modern Python framework
+used for building APIs.
+
+Retrieval Augmented Generation combines
+information retrieval with language models.
