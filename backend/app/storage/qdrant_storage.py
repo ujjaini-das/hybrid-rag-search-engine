@@ -1,22 +1,29 @@
 
+import os
+
+from uuid import uuid5, NAMESPACE_DNS
+
 from qdrant_client import QdrantClient
 from qdrant_client.models import (
     Distance,
     VectorParams,
     PointStruct
 )
-from uuid import uuid5, NAMESPACE_DNS
-
-import os
 
 QDRANT_URL = os.getenv(
     "QDRANT_URL",
     "http://localhost:6333"
 )
 
-client = QdrantClient(url=QDRANT_URL)
+QDRANT_API_KEY = os.getenv("QDRANT_API_KEY")
+
+client = QdrantClient(
+    url=QDRANT_URL,
+    api_key=QDRANT_API_KEY
+)
 
 COLLECTION_NAME = "technical_docs_chunks"
+
 
 def create_collection():
 
@@ -31,6 +38,7 @@ def create_collection():
         )
 
     print("Collection is ready!")
+
 
 def store_chunks(chunks, embeddings):
 
@@ -65,6 +73,7 @@ def store_chunks(chunks, embeddings):
     )
 
     print("Chunks stored successfully!")
+
 
 def get_collection_count():
 
