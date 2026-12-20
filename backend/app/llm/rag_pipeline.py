@@ -18,8 +18,25 @@ def answer_question(query):
     retrieved_documents = reranked_hybrid_search(
         query,
         retrieve_limit=10,
-        final_limit=5
+        final_limit=10
     )
+
+    unique_documents = []
+    seen_chunks = set()
+
+    for document in retrieved_documents:
+        metadata = document["metadata"]
+
+        source = metadata["source"].replace("\\", "/")
+        chunk_index = metadata["chunk_index"]
+
+        unique_key = (source.lower(), chunk_index)
+
+        if unique_key not in seen_chunks:
+            seen_chunks.add(unique_key)
+            unique_documents.append(document)
+
+    retrieved_documents = unique_documents[:5]
 
     if not retrieved_documents:
         return {
@@ -72,7 +89,7 @@ Answer:
         "sources": [
             {
                 "source_id": index + 1,
-                "filename": document["metadata"]["source"],
+                "filename": document["metadata"]["source"].replace("\\", "/"),
                 "chunk_index": document["metadata"]["chunk_index"]
             }
             for index, document in enumerate(retrieved_documents)
