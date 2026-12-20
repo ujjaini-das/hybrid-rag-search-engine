@@ -1,4 +1,3 @@
-
 from app.ingestion.batch_loader import load_all_documents
 from app.ingestion.chunker import process_documents
 from app.embeddings.embedding_generator import generate_embeddings
@@ -15,7 +14,10 @@ chunks = process_documents(documents)
 
 texts = [chunk["text"] for chunk in chunks]
 
-embeddings = generate_embeddings(texts)
+embeddings = generate_embeddings(
+    texts,
+    task_type="RETRIEVAL_DOCUMENT"
+)
 
 create_collection()
 

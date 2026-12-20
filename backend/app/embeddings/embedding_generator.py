@@ -1,22 +1,25 @@
+import os
+import numpy as np
+from google import genai
+from google.genai import types
 
-from sentence_transformers import SentenceTransformer
+client = genai.Client(
+    api_key=os.getenv("GEMINI_API_KEY")
+)
 
-model = None
 
-def generate_embeddings(texts):
-    global model
+def generate_embeddings(texts, task_type="RETRIEVAL_QUERY"):
 
-    if model is None:
-        print("Loading embedding model...")
-        model = SentenceTransformer(
-            "all-MiniLM-L6-v2",
-            device="cpu"
+    response = client.models.embed_content(
+        model="gemini-embedding-001",
+        contents=texts,
+        config=types.EmbedContentConfig(
+            task_type=task_type,
+            output_dimensionality=768
         )
-
-    embeddings = model.encode(
-        texts,
-        convert_to_numpy=True,
-        show_progress_bar=False
     )
 
-    return embeddings
+    return np.array(
+        [embedding.values for embedding in response.embeddings],
+        dtype=np.float32
+    )

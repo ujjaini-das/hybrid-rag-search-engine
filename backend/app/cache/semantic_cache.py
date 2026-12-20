@@ -1,6 +1,7 @@
 
 import hashlib
 import json
+import numpy as np
 
 from app.cache.redis_client import redis_client
 from app.embeddings.embedding_generator import generate_embeddings
@@ -28,11 +29,19 @@ def get_semantic_cache(query):
 
         cached_embedding = cached_data["embedding"]
 
+        if len(cached_embedding) != len(query_embedding):
+            continue
+
+        cached_embedding = np.array(
+            cached_embedding,
+            dtype=np.float32
+        )
+
         similarity = (
             query_embedding @ cached_embedding
             / (
                 (query_embedding @ query_embedding) ** 0.5
-                * sum(x * x for x in cached_embedding) ** 0.5
+                * (cached_embedding @ cached_embedding) ** 0.5
             )
         )
 
@@ -61,4 +70,3 @@ def save_semantic_cache(query, answer):
         key,
         json.dumps(data)
     )
-

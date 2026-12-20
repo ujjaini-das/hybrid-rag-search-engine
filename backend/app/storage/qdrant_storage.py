@@ -1,4 +1,3 @@
-
 import os
 
 from uuid import uuid5, NAMESPACE_DNS
@@ -22,7 +21,7 @@ client = QdrantClient(
     api_key=QDRANT_API_KEY
 )
 
-COLLECTION_NAME = "technical_docs_chunks"
+COLLECTION_NAME = "technical_docs_chunks_gemini"
 
 
 def create_collection():
@@ -32,12 +31,12 @@ def create_collection():
         client.create_collection(
             collection_name=COLLECTION_NAME,
             vectors_config=VectorParams(
-                size=384,
+                size=768,
                 distance=Distance.COSINE
             )
         )
 
-    print("Collection is ready!")
+    print("Gemini collection is ready!")
 
 
 def store_chunks(chunks, embeddings):
