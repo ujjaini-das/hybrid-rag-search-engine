@@ -4,9 +4,21 @@
 
 <p align="center">
 
-  **[🚀 Live Demo](https://hybrid-rag-search-engine-1.onrender.com) · [📂 GitHub Repository](https://github.com/ujjaini-das/hybrid-rag-search-engine)**
+  [🚀 Live Demo](https://hybrid-rag-search-engine-1.onrender.com) · [📂 GitHub Repository](https://github.com/ujjaini-das/hybrid-rag-search-engine) · [⚡ Backend API](https://hybrid-rag-search-engine-6v2g.onrender.com)
 
 </p>
+
+---
+
+## 🖥️ Application Preview
+
+### Homepage
+
+![Hybrid RAG Search Engine Homepage](screenshots/homepage.png)
+
+### AI-Powered Search Results
+
+![Search Results with AI-generated answers and retrieved sources](screenshots/search-results.png)
 
 ---
 
@@ -16,7 +28,7 @@ Traditional keyword-based search often struggles to understand the meaning behin
 
 The **Hybrid RAG & Agentic Search Engine** addresses this problem by combining semantic vector search with BM25 keyword retrieval to identify relevant information from technical documents.
 
-Retrieved results are combined using Reciprocal Rank Fusion (RRF) and passed to an LLM, which generates answers grounded in the retrieved context.
+Retrieved results are combined using Reciprocal Rank Fusion (RRF) and passed to a Large Language Model (LLM), which generates answers grounded in the retrieved context.
 
 The system also includes Redis-based caching, rule-based query routing, optional cross-encoder reranking, streaming responses, and retrieval evaluation.
 
@@ -24,10 +36,10 @@ The system also includes Redis-based caching, rule-based query routing, optional
 
 | Feature | Description |
 |---|---|
-| 🔍 Hybrid Search | Combines dense vector retrieval and BM25 keyword search. |
+| 🔍 Hybrid Search | Combines semantic vector retrieval and BM25 keyword search. |
 | 🧠 Semantic Retrieval | Uses Gemini embeddings to understand query meaning. |
 | ⚡ Reciprocal Rank Fusion | Combines rankings from multiple retrieval methods. |
-| 🎯 Reranking | Supports optional cross-encoder reranking. |
+| 🎯 Cross-Encoder Reranking | Supports optional relevance-based reranking. |
 | 🤖 RAG Pipeline | Generates context-aware answers using Groq. |
 | 📚 Source Citations | Returns source filenames and chunk information. |
 | 💾 Semantic Caching | Uses Redis to cache semantically similar queries. |
@@ -39,7 +51,7 @@ The system also includes Redis-based caching, rule-based query routing, optional
 
 ## 🏗️ System Architecture
 
-The system follows a hybrid retrieval-augmented generation architecture.
+The system follows a hybrid Retrieval-Augmented Generation architecture.
 
 ```mermaid
 flowchart TD
@@ -58,7 +70,7 @@ flowchart TD
     L --> M[Answer with Source Citations]
     M --> B
     C <--> N[Redis Cache]
-    O[Documents] --> P[Document Loading and Chunking]
+    O[Technical Documents] --> P[Document Loading and Chunking]
     P --> Q[Gemini Embeddings]
     Q --> G
 ```
@@ -125,6 +137,10 @@ hybrid-rag-search/
 │   ├── package.json
 │   └── package-lock.json
 │
+├── screenshots/
+│   ├── homepage.png
+│   └── search-results.png
+│
 ├── docker-compose.yml
 └── README.md
 ```
@@ -133,13 +149,15 @@ hybrid-rag-search/
 
 ### Prerequisites
 
+Install the following:
+
 - Python 3.12
 - Node.js and npm
 - Docker Desktop
 - Groq API key
 - Gemini API key
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/ujjaini-das/hybrid-rag-search-engine.git
@@ -147,7 +165,7 @@ git clone https://github.com/ujjaini-das/hybrid-rag-search-engine.git
 cd hybrid-rag-search
 ```
 
-### 2. Configure environment variables
+### 2. Configure Environment Variables
 
 Create a `.env` file inside the `backend` directory.
 
@@ -165,7 +183,7 @@ For a local Docker setup, the Qdrant URL points to the Qdrant service in Docker 
 
 Never commit actual API keys or credentials to GitHub.
 
-### 3. Start backend services
+### 3. Start Backend Services
 
 From the project root:
 
@@ -173,13 +191,13 @@ From the project root:
 docker compose up --build -d
 ```
 
-This starts the backend services:
+This starts:
 
-- FastAPI
-- Qdrant
-- Redis
+- FastAPI backend
+- Qdrant vector database
+- Redis cache
 
-### 4. Initialize the document collection
+### 4. Initialize the Document Collection
 
 Run:
 
@@ -189,7 +207,9 @@ docker compose exec backend python -m app.storage.test_qdrant_storage
 
 This processes the sample documents, generates embeddings, and stores the resulting vectors in Qdrant.
 
-### 5. Start the frontend
+The sample collection currently contains four document chunks.
+
+### 5. Start the Frontend
 
 Open another terminal:
 
@@ -211,7 +231,7 @@ Open the application:
 
 **http://localhost:5173**
 
-### 6. Access API documentation
+### 6. Access API Documentation
 
 FastAPI provides interactive API documentation at:
 
@@ -300,7 +320,9 @@ The application is deployed using Render.
 
 **Backend API:** https://hybrid-rag-search-engine-6v2g.onrender.com
 
-Note: The free backend instance may spin down after inactivity, causing a delay on the first request.
+**API Documentation:** https://hybrid-rag-search-engine-6v2g.onrender.com/docs
+
+The free backend instance may spin down after inactivity, causing a delay on the first request.
 
 ## ⚠️ Current Limitations
 
