@@ -11,6 +11,9 @@ jobs:
   test:
     runs-on: ubuntu-latest
 
+    env:
+      GEMINI_API_KEY: test-key-for-ci
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
