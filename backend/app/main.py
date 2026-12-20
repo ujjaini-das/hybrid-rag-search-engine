@@ -1,12 +1,15 @@
-
 import os
+import json
+from pathlib import Path
 
-from fastapi import FastAPI
+from dotenv import load_dotenv
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+
+load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
 from app.routes.search import router as search_router
 from app.routes.stream import router as stream_router
-
 app = FastAPI(
     title="Hybrid RAG Search Engine",
     description="AI-powered hybrid document search and question answering",
@@ -50,6 +53,30 @@ def home():
 @app.get("/health")
 def health():
     return {"status": "healthy"}
+
+
+@app.get("/api/evaluation")
+def get_evaluation_results():
+    evaluation_file = (
+        Path(__file__).resolve().parent.parent
+        / "evaluation_reports"
+        / "retrieval_comparison.json"
+    )
+
+    if not evaluation_file.exists():
+        raise HTTPException(
+            status_code=404,
+            detail="Evaluation results file not found"
+        )
+
+    try:
+        with open(evaluation_file, "r", encoding="utf-8") as file:
+            return json.load(file)
+    except json.JSONDecodeError:
+        raise HTTPException(
+            status_code=500,
+            detail="Evaluation results file contains invalid JSON"
+        )
 
 
 app.include_router(search_router, prefix="/api", tags=["Search"])

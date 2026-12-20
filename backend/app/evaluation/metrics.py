@@ -1,7 +1,7 @@
 
 def precision_at_k(retrieved, relevant, k):
-    if k == 0:
-        return 0
+    if k <= 0:
+        return 0.0
 
     top_k = retrieved[:k]
 
@@ -14,7 +14,7 @@ def precision_at_k(retrieved, relevant, k):
 
 def recall_at_k(retrieved, relevant, k):
     if not relevant:
-        return 0
+        return 0.0
 
     top_k = retrieved[:k]
 
@@ -30,4 +30,28 @@ def mean_reciprocal_rank(retrieved, relevant):
         if doc in relevant:
             return 1 / (index + 1)
 
-    return 0
+    return 0.0
+
+
+def ndcg_at_k(retrieved, relevant, k):
+    if k <= 0 or not relevant:
+        return 0.0
+
+    import math
+
+    top_k = retrieved[:k]
+
+    dcg = sum(
+        1 / math.log2(index + 2)
+        for index, doc in enumerate(top_k)
+        if doc in relevant
+    )
+
+    ideal_relevant_count = min(len(relevant), k)
+
+    ideal_dcg = sum(
+        1 / math.log2(index + 2)
+        for index in range(ideal_relevant_count)
+    )
+
+    return dcg / ideal_dcg if ideal_dcg else 0.0

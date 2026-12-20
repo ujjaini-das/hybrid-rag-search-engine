@@ -1,0 +1,95 @@
+# Retrieval Evaluation Summary
+
+## 1. Dataset
+
+- Total evaluation queries: 60
+- Unique queries: 60
+- Source documents: 14
+- Queries without relevance labels: 0
+- Missing source files: 0
+- Evaluation level: Source-level
+- Retrieval limit: 10
+- Evaluation methods: Semantic, BM25, Hybrid RRF, Hybrid + CrossEncoder
+
+## 2. Retrieval Quality Comparison
+
+### Semantic Search
+
+| Metric | @1 | @3 | @5 | @10 |
+|---|---:|---:|---:|---:|
+| Precision | 0.8833 | 0.3556 | 0.2133 | 0.1067 |
+| Recall | 0.8500 | 1.0000 | 1.0000 | 1.0000 |
+| nDCG | 0.8833 | 0.9521 | 0.9521 | 0.9521 |
+
+- MRR: 0.9389
+
+### BM25 Search
+
+| Metric | @1 | @3 | @5 | @10 |
+|---|---:|---:|---:|---:|
+| Precision | 0.9667 | 0.3556 | 0.2133 | 0.1067 |
+| Recall | 0.9333 | 1.0000 | 1.0000 | 1.0000 |
+| nDCG | 0.9667 | 0.9815 | 0.9815 | 0.9815 |
+
+- MRR: 0.9806
+
+### Hybrid Search (Reciprocal Rank Fusion)
+
+| Metric | @1 | @3 | @5 | @10 |
+|---|---:|---:|---:|---:|
+| Precision | 0.9667 | 0.3556 | 0.2133 | 0.1067 |
+| Recall | 0.9333 | 1.0000 | 1.0000 | 1.0000 |
+| nDCG | 0.9667 | 0.9850 | 0.9850 | 0.9850 |
+
+- MRR: 0.9833
+
+### Hybrid Search with CrossEncoder Reranking
+
+| Metric | @1 | @3 | @5 | @10 |
+|---|---:|---:|---:|---:|
+| Precision | 0.9500 | 0.3556 | 0.2133 | 0.1067 |
+| Recall | 0.9167 | 1.0000 | 1.0000 | 1.0000 |
+| nDCG | 0.9500 | 0.9802 | 0.9802 | 0.9802 |
+
+- MRR: 0.9750
+
+## 3. Latency Comparison
+
+| Retrieval Method | Average Latency (s) | p95 Latency (s) |
+|---|---:|---:|
+| Semantic Search | 1.0622 | 1.6137 |
+| BM25 Search | 0.000425 | 0.000542 |
+| Hybrid Search | 0.9902 | 1.2900 |
+| Hybrid + CrossEncoder | 1.3215 | 1.7090 |
+
+## 4. Observations
+
+1. Hybrid search achieved 96.67% Precision@1.
+2. Hybrid search achieved 100% Recall@3.
+3. Hybrid search achieved the highest nDCG@3 (0.9850) and MRR (0.9833).
+4. BM25 was the fastest retrieval method in this benchmark.
+5. Hybrid search achieved slightly better ranking quality than BM25 alone.
+6. CrossEncoder reranking did not improve retrieval metrics on this dataset.
+7. CrossEncoder reranking increased average retrieval latency.
+8. Semantic search provides meaning-based retrieval, while BM25 provides keyword-based retrieval.
+9. Reciprocal Rank Fusion combines both retrieval approaches.
+
+## 5. Benchmark Methodology and Limitations
+
+- All methods were evaluated sequentially using the same 60-query dataset.
+- Metrics use source-level relevance labels, with duplicate source paths removed.
+- BM25 index construction was excluded from query latency measurements.
+- Semantic and hybrid latency includes Gemini embedding API and Qdrant retrieval time.
+- CrossEncoder model loading may be included in the first reranking measurement.
+- These measurements represent a local benchmark, not a concurrent production load test.
+- Results depend on the current dataset, relevance labels, hardware, network, and service conditions.
+
+## 6. Conclusion
+
+Hybrid Search using Reciprocal Rank Fusion is the strongest overall retrieval baseline in this experiment.
+
+It combines semantic retrieval with BM25 keyword retrieval and achieved the best nDCG@3 and MRR among the four evaluated methods.
+
+BM25 remains an excellent low-latency baseline. CrossEncoder reranking remains optional because it did not improve measured retrieval quality on the current dataset and increased latency.
+
+All reported metrics represent source-level evaluation on the current 60-query dataset and should not be interpreted as universal retrieval performance.

@@ -10,7 +10,7 @@ def load_all_documents(folder_path):
 
     documents = []
 
-    for file_path in folder.iterdir():
+    for file_path in folder.rglob("*"):
 
         if file_path.is_file() and file_path.suffix.lower() in supported_formats:
             try:

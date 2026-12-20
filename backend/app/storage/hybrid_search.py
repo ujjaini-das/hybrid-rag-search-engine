@@ -1,4 +1,6 @@
 
+from concurrent.futures import ThreadPoolExecutor
+
 from app.storage.semantic_search import semantic_search
 from app.storage.bm25_search import (
     build_bm25_index,
@@ -68,18 +70,28 @@ def reciprocal_rank_fusion(
 
 def hybrid_search(query, limit=5):
 
-    semantic_results = semantic_search(query, limit=limit)
-
     bm25, chunks = build_bm25_index()
 
-    keyword_results = bm25_search(
-        query,
-        bm25,
-        chunks,
-        limit=limit
-    )
+    with ThreadPoolExecutor(max_workers=2) as executor:
+
+        semantic_future = executor.submit(
+            semantic_search,
+            query,
+            limit
+        )
+
+        keyword_future = executor.submit(
+            bm25_search,
+            query,
+            bm25,
+            chunks,
+            limit
+        )
+
+        semantic_results = semantic_future.result()
+        keyword_results = keyword_future.result()
 
     return reciprocal_rank_fusion(
         semantic_results,
         keyword_results
-    )
+    )[:limit]

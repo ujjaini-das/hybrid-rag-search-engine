@@ -1,5 +1,6 @@
 
 import re
+from functools import lru_cache
 from rank_bm25 import BM25Okapi
 
 from app.ingestion.batch_loader import load_all_documents
@@ -10,10 +11,12 @@ def tokenize(text):
     return re.findall(r"\b\w+\b", text.lower())
 
 
+@lru_cache(maxsize=1)
 def build_bm25_index():
 
-    documents = load_all_documents("data")
+    print("Building BM25 index...")
 
+    documents = load_all_documents("data")
     chunks = process_documents(documents)
 
     tokenized_chunks = [
@@ -23,13 +26,14 @@ def build_bm25_index():
 
     bm25 = BM25Okapi(tokenized_chunks)
 
+    print("BM25 index built successfully!")
+
     return bm25, chunks
 
 
 def bm25_search(query, bm25, chunks, limit=5):
 
     tokenized_query = tokenize(query)
-
     scores = bm25.get_scores(tokenized_query)
 
     ranked_indices = sorted(

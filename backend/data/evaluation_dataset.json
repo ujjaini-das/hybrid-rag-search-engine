@@ -1,29 +1,367 @@
 
 [
-  {
-    "query": "How does FastAPI work?",
-    "relevant_sources": [
-      "data\\sample.html",
-      "data\\sample.txt"
-    ]
-  },
-  {
-    "query": "What is RAG and how does it work?",
-    "relevant_sources": [
-      "data\\sample.md",
-      "data\\sample.txt"
-    ]
-  },
-  {
-    "query": "Explain machine learning and deep learning.",
-    "relevant_sources": [
-      "data\\sample.pdf"
-    ]
-  },
-  {
-    "query": "What is Python used for?",
-    "relevant_sources": [
-      "data\\sample.txt"
-    ]
-  }
+    {
+        "query": "What is FastAPI?",
+        "relevant_sources": [
+            "data\\sample.html",
+            "data\\sample.txt"
+        ]
+    },
+    {
+        "query": "What is asynchronous programming in FastAPI?",
+        "relevant_sources": [
+            "data\\sample.html"
+        ]
+    },
+    {
+        "query": "Which Python framework is used to build APIs?",
+        "relevant_sources": [
+            "data\\sample.txt"
+        ]
+    },
+    {
+        "query": "Explain FastAPI as a modern web framework.",
+        "relevant_sources": [
+            "data\\sample.html",
+            "data\\sample.txt"
+        ]
+    },
+    {
+        "query": "What programming language is FastAPI based on?",
+        "relevant_sources": [
+            "data\\sample.html",
+            "data\\sample.txt"
+        ]
+    },
+    {
+        "query": "What is Python?",
+        "relevant_sources": [
+            "data\\sample.txt"
+        ]
+    },
+    {
+        "query": "Which programming language is FastAPI built with?",
+        "relevant_sources": [
+            "data\\sample.txt",
+            "data\\sample.html"
+        ]
+    },
+    {
+        "query": "What does RAG stand for?",
+        "relevant_sources": [
+            "data\\sample.md"
+        ]
+    },
+    {
+        "query": "How does Retrieval Augmented Generation work?",
+        "relevant_sources": [
+            "data\\sample.md"
+        ]
+    },
+    {
+        "query": "How does RAG use retrieved documents?",
+        "relevant_sources": [
+            "data\\sample.md"
+        ]
+    },
+    {
+        "query": "How does RAG generate answers using an LLM?",
+        "relevant_sources": [
+            "data\\sample.md"
+        ]
+    },
+    {
+        "query": "How can RAG reduce hallucinations?",
+        "relevant_sources": [
+            "data\\sample.md"
+        ]
+    },
+    {
+        "query": "What is the relationship between information retrieval and language models?",
+        "relevant_sources": [
+            "data\\sample.txt"
+        ]
+    },
+    {
+        "query": "What are the steps involved in a RAG pipeline?",
+        "relevant_sources": [
+            "data\\sample.md"
+        ]
+    },
+    {
+        "query": "What is machine learning?",
+        "relevant_sources": [
+            "data\\sample.pdf"
+        ]
+    },
+    {
+        "query": "How do computers learn from data?",
+        "relevant_sources": [
+            "data\\sample.pdf"
+        ]
+    },
+    {
+        "query": "What is deep learning?",
+        "relevant_sources": [
+            "data\\sample.pdf"
+        ]
+    },
+    {
+        "query": "Is deep learning a subset of machine learning?",
+        "relevant_sources": [
+            "data\\sample.pdf"
+        ]
+    },
+    {
+        "query": "How is deep learning related to machine learning?",
+        "relevant_sources": [
+            "data\\sample.pdf"
+        ]
+    },
+    {
+        "query": "What does machine learning allow computers to do?",
+        "relevant_sources": [
+            "data\\sample.pdf"
+        ]
+    },
+    {
+        "query": "Why is database normalization important?",
+        "relevant_sources": [
+            "data\\additional_docs\\database_fundamentals.md"
+        ]
+    },
+    {
+        "query": "How do primary keys and foreign keys connect relational database tables?",
+        "relevant_sources": [
+            "data\\additional_docs\\database_fundamentals.md"
+        ]
+    },
+    {
+        "query": "What are the four ACID properties of database transactions?",
+        "relevant_sources": [
+            "data\\additional_docs\\database_fundamentals.md"
+        ]
+    },
+    {
+        "query": "What trade-offs do database indexes introduce?",
+        "relevant_sources": [
+            "data\\additional_docs\\database_fundamentals.md"
+        ]
+    },
+    {
+        "query": "What is the difference between a Docker image and a container?",
+        "relevant_sources": [
+            "data\\additional_docs\\docker_deployment.md"
+        ]
+    },
+    {
+        "query": "How does Docker Compose manage multi-container applications?",
+        "relevant_sources": [
+            "data\\additional_docs\\docker_deployment.md"
+        ]
+    },
+    {
+        "query": "Why should API keys be stored in environment variables instead of source code?",
+        "relevant_sources": [
+            "data\\additional_docs\\docker_deployment.md"
+        ]
+    },
+    {
+        "query": "How can Docker containers communicate with one another?",
+        "relevant_sources": [
+            "data\\additional_docs\\docker_deployment.md"
+        ]
+    },
+    {
+        "query": "How does FastAPI validate incoming API request data?",
+        "relevant_sources": [
+            "data\\additional_docs\\fastapi_backend.md"
+        ]
+    },
+    {
+        "query": "What is dependency injection used for in FastAPI?",
+        "relevant_sources": [
+            "data\\additional_docs\\fastapi_backend.md"
+        ]
+    },
+    {
+        "query": "Which tools generate interactive API documentation in FastAPI?",
+        "relevant_sources": [
+            "data\\additional_docs\\fastapi_backend.md"
+        ]
+    },
+    {
+        "query": "How does asynchronous programming help FastAPI handle I/O-bound tasks?",
+        "relevant_sources": [
+            "data\\additional_docs\\fastapi_backend.md"
+        ]
+    },
+    {
+        "query": "What is the difference between supervised and unsupervised learning?",
+        "relevant_sources": [
+            "data\\additional_docs\\machine_learning.md"
+        ]
+    },
+    {
+        "query": "How do classification and regression differ?",
+        "relevant_sources": [
+            "data\\additional_docs\\machine_learning.md"
+        ]
+    },
+    {
+        "query": "What causes overfitting in machine learning?",
+        "relevant_sources": [
+            "data\\additional_docs\\machine_learning.md"
+        ]
+    },
+    {
+        "query": "Which metrics can be used to evaluate regression models?",
+        "relevant_sources": [
+            "data\\additional_docs\\machine_learning.md"
+        ]
+    },
+    {
+        "query": "What is tokenization in natural language processing?",
+        "relevant_sources": [
+            "data\\additional_docs\\nlp_fundamentals.md"
+        ]
+    },
+    {
+        "query": "How do word embeddings represent semantic relationships?",
+        "relevant_sources": [
+            "data\\additional_docs\\nlp_fundamentals.md"
+        ]
+    },
+    {
+        "query": "How does self-attention work in transformer models?",
+        "relevant_sources": [
+            "data\\additional_docs\\nlp_fundamentals.md"
+        ]
+    },
+    {
+        "query": "What tasks can large language models perform?",
+        "relevant_sources": [
+            "data\\additional_docs\\nlp_fundamentals.md"
+        ]
+    },
+    {
+        "query": "How does Python handle runtime errors?",
+        "relevant_sources": [
+            "data\\additional_docs\\python_fundamentals.md"
+        ]
+    },
+    {
+        "query": "What is the difference between a Python class and an object?",
+        "relevant_sources": [
+            "data\\additional_docs\\python_fundamentals.md"
+        ]
+    },
+    {
+        "query": "Which Python libraries support numerical computing and data analysis?",
+        "relevant_sources": [
+            "data\\additional_docs\\python_fundamentals.md"
+        ]
+    },
+    {
+        "query": "How are reusable functions defined in Python?",
+        "relevant_sources": [
+            "data\\additional_docs\\python_fundamentals.md"
+        ]
+    },
+    {
+        "query": "How does a RAG system combine information retrieval with language models?",
+        "relevant_sources": [
+            "data\\additional_docs\\rag_architecture.md"
+        ]
+    },
+    {
+        "query": "Why does a RAG ingestion pipeline divide documents into chunks?",
+        "relevant_sources": [
+            "data\\additional_docs\\rag_architecture.md"
+        ]
+    },
+    {
+        "query": "How does Reciprocal Rank Fusion combine semantic and keyword search?",
+        "relevant_sources": [
+            "data\\additional_docs\\rag_architecture.md"
+        ]
+    },
+    {
+        "query": "What is the purpose of a cross-encoder reranker in RAG?",
+        "relevant_sources": [
+            "data\\additional_docs\\rag_architecture.md"
+        ]
+    },
+    {
+        "query": "How does the cache-aside pattern retrieve and store data?",
+        "relevant_sources": [
+            "data\\additional_docs\\redis_caching.md"
+        ]
+    },
+    {
+        "query": "What is the purpose of time-to-live settings in Redis?",
+        "relevant_sources": [
+            "data\\additional_docs\\redis_caching.md"
+        ]
+    },
+    {
+        "query": "How does semantic caching reuse answers for similar queries?",
+        "relevant_sources": [
+            "data\\additional_docs\\redis_caching.md"
+        ]
+    },
+    {
+        "query": "Why is cache invalidation necessary when underlying data changes?",
+        "relevant_sources": [
+            "data\\additional_docs\\redis_caching.md"
+        ]
+    },
+    {
+        "query": "What are the main stages of the software development lifecycle?",
+        "relevant_sources": [
+            "data\\additional_docs\\software_engineering.md"
+        ]
+    },
+    {
+        "query": "How does authentication differ from authorization?",
+        "relevant_sources": [
+            "data\\additional_docs\\software_engineering.md"
+        ]
+    },
+    {
+        "query": "What is the difference between unit testing and integration testing?",
+        "relevant_sources": [
+            "data\\additional_docs\\software_engineering.md"
+        ]
+    },
+    {
+        "query": "Which techniques help software systems handle increasing workloads?",
+        "relevant_sources": [
+            "data\\additional_docs\\software_engineering.md"
+        ]
+    },
+    {
+        "query": "What is the difference between cosine similarity and Euclidean distance in vector search?",
+        "relevant_sources": [
+            "data\\additional_docs\\vector_databases.md"
+        ]
+    },
+    {
+        "query": "What information is stored in Qdrant collection payloads?",
+        "relevant_sources": [
+            "data\\additional_docs\\vector_databases.md"
+        ]
+    },
+    {
+        "query": "How does semantic search retrieve conceptually related documents?",
+        "relevant_sources": [
+            "data\\additional_docs\\vector_databases.md"
+        ]
+    },
+    {
+        "query": "Why combine vector-based search with keyword retrieval?",
+        "relevant_sources": [
+            "data\\additional_docs\\vector_databases.md"
+        ]
+    }
 ]

@@ -408,3 +408,155 @@ footer {
     width: 100%;
   }
 }
+
+
+/* Retrieval Evaluation Dashboard */
+
+.evaluation-section {
+  margin-top: 45px;
+}
+
+.evaluation-intro {
+  color: #9ba8c2;
+  line-height: 1.7;
+  margin: 12px 0 25px;
+}
+
+.evaluation-badge {
+  display: inline-block;
+  color: #5ed7a5;
+  background: #15352e;
+  border: 1px solid #28604f;
+  border-radius: 20px;
+  padding: 7px 12px;
+  font-size: 11px;
+  margin-bottom: 18px;
+}
+
+.evaluation-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin: 25px 0 40px;
+}
+
+.evaluation-card {
+  background: #131c31;
+  border: 1px solid #293650;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.evaluation-card p {
+  color: #9ba8c2;
+  font-size: 12px;
+}
+
+.evaluation-card h3 {
+  color: #a9a1ff;
+  font-size: 27px;
+  margin: 14px 0 8px;
+}
+
+.evaluation-card small {
+  color: #7e8ba5;
+  font-size: 11px;
+}
+
+.evaluation-panel {
+  background: #131c31;
+  border: 1px solid #293650;
+  border-radius: 12px;
+  padding: 23px;
+  margin: 22px 0;
+  overflow-x: auto;
+}
+
+.evaluation-panel h3 {
+  font-size: 17px;
+  margin-bottom: 20px;
+}
+
+.evaluation-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+  font-size: 13px;
+}
+
+.evaluation-table th,
+.evaluation-table td {
+  padding: 15px 12px;
+  text-align: left;
+  border-bottom: 1px solid #293650;
+}
+
+.evaluation-table th {
+  color: #9ba8c2;
+  font-weight: 600;
+}
+
+.evaluation-table td {
+  color: #d0d8e8;
+}
+
+.evaluation-table tr:last-child td {
+  border-bottom: none;
+}
+
+.evaluation-table .best-method td {
+  color: #a9a1ff;
+}
+
+.method-label {
+  font-weight: bold;
+}
+
+.latency-row {
+  margin: 20px 0;
+}
+
+.latency-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #cbd5e1;
+  font-size: 12px;
+  margin-bottom: 9px;
+}
+
+.latency-track {
+  height: 9px;
+  background: #252f49;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.latency-fill {
+  height: 100%;
+  background: #8b82ff;
+  border-radius: 20px;
+}
+
+.evaluation-note {
+  color: #9ba8c2;
+  font-size: 12px;
+  line-height: 1.8;
+  margin-top: 20px;
+}
+
+@media (max-width: 1000px) {
+  .evaluation-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .evaluation-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .evaluation-panel {
+    padding: 16px;
+  }
+}
