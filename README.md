@@ -1,538 +1,335 @@
-\# Hybrid RAG \& Agentic Search Engine
+# 🔎 Hybrid RAG & Agentic Search Engine
 
+**An AI-powered technical knowledge retrieval system combining semantic search, BM25 keyword retrieval, Reciprocal Rank Fusion, and Large Language Models to deliver context-aware answers with source citations.**
 
+<p align="center">
 
-An AI-powered document search and question-answering system that combines semantic retrieval, keyword-based search, hybrid ranking, cross-encoder reranking, and Large Language Models to generate context-aware answers from technical documents.
+  **[🚀 Live Demo](https://hybrid-rag-search-engine-1.onrender.com) · [📂 GitHub Repository](https://github.com/ujjaini-das/hybrid-rag-search-engine)**
 
+</p>
 
+---
 
-\## Overview
+## ✨ Overview
 
+Traditional keyword-based search often struggles to understand the meaning behind a user's query.
 
+The **Hybrid RAG & Agentic Search Engine** addresses this problem by combining semantic vector search with BM25 keyword retrieval to identify relevant information from technical documents.
 
-Traditional keyword search can miss relevant information when a user's query uses different wording from the documents.
+Retrieved results are combined using Reciprocal Rank Fusion (RRF) and passed to an LLM, which generates answers grounded in the retrieved context.
 
+The system also includes Redis-based caching, rule-based query routing, optional cross-encoder reranking, streaming responses, and retrieval evaluation.
 
+## 🚀 Key Features
 
-This project implements a \*\*Hybrid Retrieval-Augmented Generation (RAG) pipeline\*\* that combines dense vector search and BM25 keyword retrieval to find relevant document chunks before generating answers using an LLM.
+| Feature | Description |
+|---|---|
+| 🔍 Hybrid Search | Combines dense vector retrieval and BM25 keyword search. |
+| 🧠 Semantic Retrieval | Uses Gemini embeddings to understand query meaning. |
+| ⚡ Reciprocal Rank Fusion | Combines rankings from multiple retrieval methods. |
+| 🎯 Reranking | Supports optional cross-encoder reranking. |
+| 🤖 RAG Pipeline | Generates context-aware answers using Groq. |
+| 📚 Source Citations | Returns source filenames and chunk information. |
+| 💾 Semantic Caching | Uses Redis to cache semantically similar queries. |
+| 🔀 Query Routing | Implements rule-based query routing. |
+| 📄 Document Processing | Supports PDF, TXT, Markdown, and HTML documents. |
+| 🌊 Streaming API | Supports streaming search responses. |
+| 📊 Search Analytics | Displays search statistics and retrieved source information. |
+| 📈 Evaluation | Includes Recall@K, RAGAS, context metrics, and latency measurement. |
 
+## 🏗️ System Architecture
 
-
-It also includes Redis-based caching, query routing, streaming responses, and an evaluation module.
-
-
-
-\## Features
-
-
-
-\- \*\*Hybrid Search:\*\* Combines semantic vector retrieval and BM25 keyword retrieval.
-
-\- \*\*Reciprocal Rank Fusion:\*\* Merges results from multiple retrieval methods.
-
-\- \*\*Cross-Encoder Reranking:\*\* Reorders retrieved documents based on query relevance.
-
-\- \*\*RAG Pipeline:\*\* Generates answers using retrieved document context.
-
-\- \*\*Source References:\*\* Returns source filenames and chunk information with answers.
-
-\- \*\*Streaming Responses:\*\* Supports streaming answer generation.
-
-\- \*\*Semantic Caching:\*\* Uses Redis to cache semantically similar queries.
-
-\- \*\*Query Routing:\*\* Includes rule-based query routing.
-
-\- \*\*Document Ingestion:\*\* Supports TXT, PDF, Markdown, and HTML files.
-
-\- \*\*Search Dashboard:\*\* React-based interface for searching technical documentation.
-
-\- \*\*Search History:\*\* Stores up to 50 successful searches in browser local storage.
-
-\- \*\*Search Analytics:\*\* Displays search counts, unique queries, and retrieved source totals.
-
-\- \*\*Evaluation:\*\* Includes Recall@K, RAGAS metrics, custom context metrics, and latency measurement.
-
-
-
-\## System Architecture
-
-
+The system follows a hybrid retrieval-augmented generation architecture.
 
 ```mermaid
-
 flowchart TD
-
-&#x20;   A\[User Query] --> B\[React Frontend]
-
-&#x20;   B --> C\[FastAPI Backend]
-
-&#x20;   C --> D\[Query Router]
-
-&#x20;   D --> E\[Semantic Retrieval]
-
-&#x20;   D --> F\[BM25 Keyword Retrieval]
-
-&#x20;   E --> G\[Reciprocal Rank Fusion]
-
-&#x20;   F --> G
-
-&#x20;   G --> H\[Cross-Encoder Reranking]
-
-&#x20;   H --> I\[Retrieved Context]
-
-&#x20;   I --> J\[LLM - Groq]
-
-&#x20;   J --> K\[Generated Answer]
-
-&#x20;   K --> L\[Answer and Sources]
-
-&#x20;   L --> B
-
-
-
-&#x20;   M\[Redis Semantic Cache] -.-> C
-
-&#x20;   N\[Qdrant Vector Database] -.-> E
-
+    A[User Query] --> B[React Frontend]
+    B --> C[FastAPI Backend]
+    C --> D[Query Routing]
+    D --> E[Semantic Search]
+    D --> F[BM25 Keyword Search]
+    E --> G[Qdrant Vector Database]
+    F --> H[Keyword Results]
+    G --> I[Reciprocal Rank Fusion]
+    H --> I
+    I --> J[Optional Cross-Encoder Reranking]
+    J --> K[Context Construction]
+    K --> L[Groq LLM]
+    L --> M[Answer with Source Citations]
+    M --> B
+    C <--> N[Redis Cache]
+    O[Documents] --> P[Document Loading and Chunking]
+    P --> Q[Gemini Embeddings]
+    Q --> G
 ```
 
+### Retrieval Workflow
 
+1. The user submits a technical question through the React interface.
+2. FastAPI receives and processes the query.
+3. Gemini generates the query embedding.
+4. Semantic retrieval searches Qdrant.
+5. BM25 performs keyword-based retrieval.
+6. Reciprocal Rank Fusion combines the retrieval results.
+7. Optional cross-encoder reranking improves result ordering.
+8. Retrieved chunks are assembled into context.
+9. Groq generates an answer using the retrieved context.
+10. The API returns the answer and source references.
 
-\## Technology Stack
+## 🛠️ Technology Stack
 
-
-
-| Component | Technology |
-
+| Layer | Technologies |
 |---|---|
-
-| Frontend | React 19 |
-
-| Frontend tooling | Vite |
-
-| Backend | Python, FastAPI |
-
+| Frontend | React 19, Vite |
+| Backend | Python 3.12, FastAPI |
 | LLM | Groq API |
-
-| Embeddings | Sentence Transformers |
-
+| Embeddings | Google Gemini Embeddings API |
+| Embedding Model | `gemini-embedding-001` |
 | Vector Database | Qdrant |
-
 | Keyword Retrieval | BM25 |
-
 | Hybrid Ranking | Reciprocal Rank Fusion |
-
 | Reranking | Cross-Encoder |
-
 | Caching | Redis |
+| Evaluation | RAGAS, Custom Metrics |
+| Containerization | Docker, Docker Compose |
+| Deployment | Render |
 
-| Evaluation | RAGAS and custom metrics |
-
-| Containerization | Docker and Docker Compose |
-
-
-
-\## Project Structure
-
-
+## 📁 Project Structure
 
 ```text
-
 hybrid-rag-search/
-
 │
-
 ├── backend/
-
 │   ├── app/
-
 │   │   ├── agents/
-
 │   │   ├── cache/
-
 │   │   ├── embeddings/
-
 │   │   ├── evaluation/
-
 │   │   ├── ingestion/
-
 │   │   ├── llm/
-
 │   │   ├── routes/
-
 │   │   └── storage/
-
 │   │
-
 │   ├── data/
-
 │   ├── Dockerfile
-
 │   ├── requirements.txt
-
 │   └── .env.example
-
 │
-
 ├── frontend/
-
 │   ├── src/
-
 │   │   ├── App.jsx
-
 │   │   ├── App.css
-
 │   │   ├── index.css
-
 │   │   └── main.jsx
-
+│   │
 │   ├── package.json
-
 │   └── package-lock.json
-
 │
-
 ├── docker-compose.yml
-
 └── README.md
-
 ```
 
+## ⚙️ Getting Started
 
+### Prerequisites
 
-\## Getting Started
+- Python 3.12
+- Node.js and npm
+- Docker Desktop
+- Groq API key
+- Gemini API key
 
-
-
-\### Prerequisites
-
-
-
-Install the following:
-
-
-
-\- Python 3.12
-
-\- Node.js and npm
-
-\- Docker Desktop
-
-\- Groq API key
-
-
-
-\### 1. Clone the repository
-
-
+### 1. Clone the repository
 
 ```bash
-
-git clone YOUR\_GITHUB\_REPOSITORY\_URL
+git clone https://github.com/ujjaini-das/hybrid-rag-search-engine.git
 
 cd hybrid-rag-search
-
 ```
 
+### 2. Configure environment variables
 
-
-\### 2. Configure environment variables
-
-
-
-Create a `.env` file inside the backend directory.
-
-
+Create a `.env` file inside the `backend` directory.
 
 ```env
+GROQ_API_KEY=your_groq_api_key
 
-GROQ\_API\_KEY=your\_groq\_api\_key
+GEMINI_API_KEY=your_gemini_api_key
 
+QDRANT_URL=http://qdrant:6333
+
+QDRANT_API_KEY=
 ```
 
+For a local Docker setup, the Qdrant URL points to the Qdrant service in Docker Compose.
 
+Never commit actual API keys or credentials to GitHub.
 
-Never commit your actual API key.
-
-
-
-\### 3. Start backend services
-
-
+### 3. Start backend services
 
 From the project root:
 
-
-
 ```bash
-
 docker compose up --build -d
-
 ```
 
+This starts the backend services:
 
+- FastAPI
+- Qdrant
+- Redis
 
-This starts:
+### 4. Initialize the document collection
 
-
-
-\- FastAPI backend
-
-\- Qdrant vector database
-
-\- Redis cache
-
-
-
-\### 4. Initialize the document collection
-
-
-
-On a fresh Qdrant volume, initialize and populate the collection using the project's storage test module:
-
-
+Run:
 
 ```bash
-
-docker compose exec backend python -m app.storage.test\_qdrant\_storage
-
+docker compose exec backend python -m app.storage.test_qdrant_storage
 ```
 
+This processes the sample documents, generates embeddings, and stores the resulting vectors in Qdrant.
 
-
-The sample document collection should contain four document chunks after successful initialization.
-
-
-
-\### 5. Start the frontend
-
-
+### 5. Start the frontend
 
 Open another terminal:
 
-
-
 ```bash
-
 cd frontend
 
 npm install
 
 npm run dev
-
 ```
 
+Create or configure `frontend/.env.local`:
 
-
-Open:
-
-
-
-```text
-
-http://localhost:5173
-
+```env
+VITE_API_BASE_URL=http://127.0.0.1:8000
 ```
 
+Open the application:
 
+**http://localhost:5173**
 
-\### 6. Access API documentation
+### 6. Access API documentation
 
+FastAPI provides interactive API documentation at:
 
+**http://localhost:8000/docs**
 
-Open:
-
-
-
-```text
-
-http://localhost:8000/docs
-
-```
-
-
-
-\## API Endpoints
-
-
+## 🔌 API Endpoints
 
 | Method | Endpoint | Description |
-
 |---|---|---|
-
 | GET | `/` | Backend welcome response |
-
 | GET | `/health` | Health check |
+| POST | `/api/search` | Retrieve documents and generate an answer |
+| POST | `/api/search/stream` | Stream search responses |
 
-| POST | `/api/search` | Search and generate an answer |
+### Search API Example
 
-| POST | `/api/search/stream` | Stream an answer |
-
-
-
-\### Search API Example
-
-
-
-\*\*Request\*\*
-
-
+**Request**
 
 ```http
-
 POST /api/search
-
 Content-Type: application/json
-
 ```
-
-
 
 ```json
-
 {
-
-&#x20; "query": "What is FastAPI and how does it work?"
-
+  "query": "What is FastAPI and how does it work?"
 }
-
 ```
 
-
-
-\*\*Response structure\*\*
-
-
+**Example Response**
 
 ```json
-
 {
-
-&#x20; "question": "What is FastAPI and how does it work?",
-
-&#x20; "answer": "Generated answer based on retrieved context.",
-
-&#x20; "sources": \[
-
-&#x20;   {
-
-&#x20;     "source\_id": 1,
-
-&#x20;     "filename": "data/sample.txt",
-
-&#x20;     "chunk\_index": 0
-
-&#x20;   }
-
-&#x20; ]
-
+  "question": "What is FastAPI and how does it work?",
+  "answer": "FastAPI is a modern Python web framework...",
+  "sources": [
+    {
+      "source_id": 1,
+      "filename": "data/sample.html",
+      "chunk_index": 0
+    }
+  ]
 }
-
 ```
 
+The actual answer and number of sources depend on the retrieved context.
 
+## 📊 Evaluation Results
 
-The actual number of returned sources depends on retrieval results.
-
-
-
-\## Evaluation Results
-
-
-
-The project includes a preliminary evaluation using a small corpus of four documents and four chunks.
-
-
+The project includes preliminary retrieval and RAG evaluation using a small dataset of four documents and four chunks.
 
 | Metric | Result |
-
 |---|---:|
-
 | Average Recall@1 | 0.7500 |
-
 | Average Recall@3 | 1.0000 |
-
 | Average Recall@5 | 1.0000 |
-
-| RAGAS Answer Relevancy — relevant answer | 1.0000 |
-
-| RAGAS Answer Relevancy — irrelevant answer | 0.0804 |
-
+| Answer Relevancy — Relevant Answer | 1.0000 |
+| Answer Relevancy — Irrelevant Answer | 0.0804 |
 | Custom Context Precision | 0.8333 |
-
 | Custom Context Recall | 1.0000 |
+| Single-run End-to-End Latency | 1.74 seconds |
 
-| Single-run end-to-end latency | 1.74 seconds |
+### Evaluation Methodology
 
+- RAGAS 0.4.4 was used for answer relevancy and faithfulness evaluation.
+- An intentionally unsupported answer received a faithfulness score of 0.0000.
+- Context precision and recall were calculated using custom exact-match metrics.
+- Latency represents one individual test run, not an average or p95 measurement.
+- Recall@5 is not a meaningful benchmark with only four available chunks.
 
+**Note:** These are preliminary experimental results, not production-scale performance benchmarks. Larger datasets and repeated experiments are required for reliable comparisons.
 
-\### Evaluation Notes
+## ☁️ Deployment
 
+The application is deployed using Render.
 
+| Component | Deployment |
+|---|---|
+| Frontend | Render Static Site |
+| Backend | Render Web Service |
+| Vector Database | Hosted Qdrant |
+| Embedding Generation | Gemini API |
+| Answer Generation | Groq API |
 
-\- RAGAS 0.4.4 was used for faithfulness and answer relevancy evaluation.
+**Live Application:** https://hybrid-rag-search-engine-1.onrender.com
 
-\- An intentionally unsupported answer received a faithfulness score of 0.0000.
+**Backend API:** https://hybrid-rag-search-engine-6v2g.onrender.com
 
-\- Context precision and recall were calculated using custom exact-match metrics.
+Note: The free backend instance may spin down after inactivity, causing a delay on the first request.
 
-\- The latency result represents one test run, not an average or p95 measurement.
+## ⚠️ Current Limitations
 
-\- Recall@5 is not meaningful as a benchmark with only four available chunks.
+- Evaluation currently uses a small document collection.
+- Query routing is rule-based rather than a fully autonomous agent.
+- Cross-encoder reranking is optional and disabled by default.
+- Search history and analytics are stored in browser local storage.
+- Production-scale retrieval quality and latency have not yet been established.
+- The free deployment may experience cold starts.
 
-\- A larger dataset and repeated experiments are required for reliable performance comparisons.
+## 🔮 Future Improvements
 
+- Expand the technical knowledge base.
+- Implement more advanced agentic query planning.
+- Add document upload and management.
+- Improve retrieval quality using larger evaluation datasets.
+- Introduce automated integration and unit testing.
+- Measure p50 and p95 latency across repeated experiments.
+- Add user authentication and persistent search history.
+- Improve monitoring and production observability.
 
-
-\## Current Limitations
-
-
-
-\- The current evaluation corpus is small.
-
-\- Query routing is rule-based rather than a fully autonomous agent.
-
-\- Search history and analytics are stored locally in the browser.
-
-\- The frontend currently uses a local backend URL.
-
-\- Production-scale latency and retrieval quality have not yet been established.
-
-
-
-\## Future Improvements
-
-
-
-\- Expand the technical document dataset.
-
-\- Implement more advanced agentic query planning.
-
-\- Add document upload functionality.
-
-\- Improve retrieval quality using larger evaluation datasets.
-
-\- Add comprehensive automated testing.
-
-\- Measure p50 and p95 latency across repeated experiments.
-
-\- Add user authentication and persistent search history.
-
-\- Improve deployment and production monitoring.
-
-
-
-\## Author
-
-
+## 👨‍💻 Author
 
 Developed as an AI/ML and backend engineering portfolio project.
 
+**Project:** Hybrid RAG & Agentic Search Engine
 
+**Core Focus:** Information Retrieval · Retrieval-Augmented Generation · LLM Integration · Backend Engineering · Evaluation
 
-\*\*Project:\*\* Hybrid RAG \& Agentic Search Engine
+---
 
-
-
-\*\*Core Focus:\*\* Information Retrieval, RAG, LLM Integration, Backend Engineering, and Evaluation.
-
+⭐ If you find this project interesting, consider giving the repository a star!
