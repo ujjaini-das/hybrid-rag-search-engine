@@ -9,7 +9,6 @@ services:
     ports:
       - "8000:8000"
     environment:
-      QDRANT_URL: http://qdrant:6333
       REDIS_HOST: redis
       REDIS_PORT: 6379
     env_file:

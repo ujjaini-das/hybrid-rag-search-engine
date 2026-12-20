@@ -1,9 +1,17 @@
 
 from sentence_transformers import CrossEncoder
 
-model = CrossEncoder("cross-encoder/ms-marco-MiniLM-L-6-v2")
+model = None
 
 def rerank_results(query, results, limit=5):
+    global model
+
+    if model is None:
+        print("Loading reranker model...")
+        model = CrossEncoder(
+            "cross-encoder/ms-marco-MiniLM-L-6-v2",
+            device="cpu"
+        )
 
     pairs = [
         [query, result["text"]]
