@@ -502,7 +502,7 @@ function App() {
                 evaluationResults.length > 0 && (
                   <>
                     <span className="evaluation-badge">
-                      ✓ Live benchmark data
+                      ✓ Benchmark evaluation report
                     </span>
 
                     <div className="evaluation-grid">
