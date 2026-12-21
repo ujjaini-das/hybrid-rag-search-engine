@@ -14,7 +14,7 @@ def test_search_success():
     }
 
     with patch(
-        "app.routes.search.answer_question",
+        "app.routes.search.cached_answer_question",
         return_value=expected_result
     ) as mock_answer:
         response = client.post(
@@ -39,7 +39,7 @@ def test_search_empty_query():
 
 def test_search_pipeline_error():
     with patch(
-        "app.routes.search.answer_question",
+        "app.routes.search.cached_answer_question",
         side_effect=Exception("Test error")
     ):
         response = client.post(

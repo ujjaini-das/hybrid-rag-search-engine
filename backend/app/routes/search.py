@@ -2,7 +2,7 @@
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
-from app.llm.rag_pipeline import answer_question
+from app.cache.cached_rag import cached_answer_question
 
 router = APIRouter()
 
@@ -21,7 +21,7 @@ def search(request: SearchRequest):
         )
 
     try:
-        result = answer_question(request.query)
+        result = cached_answer_question(request.query)
         return result
 
     except Exception as error:
@@ -29,3 +29,4 @@ def search(request: SearchRequest):
             status_code=500,
             detail=str(error)
         )
+

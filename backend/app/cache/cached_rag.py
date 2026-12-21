@@ -9,16 +9,24 @@ from app.llm.rag_pipeline import answer_question
 
 def cached_answer_question(query):
 
-    cached_answer = get_semantic_cache(query)
+    try:
+        cached_result = get_semantic_cache(query)
 
-    if cached_answer is not None:
-        return cached_answer
+        if cached_result is not None:
+            return cached_result
+
+    except Exception as error:
+        print(f"Cache read failed: {error}")
 
     result = answer_question(query)
 
-    save_semantic_cache(
-        query,
-        result["answer"]
-    )
+    try:
+        save_semantic_cache(
+            query,
+            result
+        )
 
-    return result["answer"]
+    except Exception as error:
+        print(f"Cache write failed: {error}")
+
+    return result

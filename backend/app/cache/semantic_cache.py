@@ -11,58 +11,64 @@ SIMILARITY_THRESHOLD = 0.90
 
 
 def create_cache_key(query):
-
     return "rag_cache:" + hashlib.sha256(
         query.lower().strip().encode()
     ).hexdigest()
 
 
 def get_semantic_cache(query):
-
-    query_embedding = generate_embeddings([query])[0]
+    query_embedding = np.array(
+        generate_embeddings([query])[0],
+        dtype=np.float32
+    )
 
     cached_items = redis_client.hgetall("semantic_rag_cache")
 
     for key, value in cached_items.items():
-
         cached_data = json.loads(value)
 
-        cached_embedding = cached_data["embedding"]
+        cached_embedding = np.array(
+            cached_data["embedding"],
+            dtype=np.float32
+        )
 
         if len(cached_embedding) != len(query_embedding):
             continue
 
-        cached_embedding = np.array(
-            cached_embedding,
-            dtype=np.float32
-        )
+        query_norm = np.linalg.norm(query_embedding)
+        cached_norm = np.linalg.norm(cached_embedding)
 
-        similarity = (
-            query_embedding @ cached_embedding
-            / (
-                (query_embedding @ query_embedding) ** 0.5
-                * (cached_embedding @ cached_embedding) ** 0.5
-            )
-        )
+        if query_norm == 0 or cached_norm == 0:
+            continue
+
+        similarity = np.dot(
+            query_embedding,
+            cached_embedding
+        ) / (query_norm * cached_norm)
 
         if similarity >= SIMILARITY_THRESHOLD:
-            print("Semantic cache HIT!")
-            return cached_data["answer"]
+            cached_result = cached_data.get("result")
+
+            if isinstance(cached_result, dict):
+                print("Semantic cache HIT!")
+                return cached_result
 
     print("Semantic cache MISS!")
     return None
 
 
-def save_semantic_cache(query, answer):
-
+def save_semantic_cache(query, result):
     query_embedding = generate_embeddings([query])[0]
 
     key = create_cache_key(query)
 
     data = {
         "query": query,
-        "embedding": query_embedding.tolist(),
-        "answer": answer
+        "embedding": np.asarray(
+            query_embedding,
+            dtype=np.float32
+        ).tolist(),
+        "result": result
     }
 
     redis_client.hset(
@@ -70,3 +76,4 @@ def save_semantic_cache(query, answer):
         key,
         json.dumps(data)
     )
+
