@@ -4,10 +4,14 @@ from app.cache.semantic_cache import (
     save_semantic_cache
 )
 
+from app.cache.redis_client import check_redis_connection
 from app.llm.rag_pipeline import answer_question
 
 
 def cached_answer_question(query):
+
+    if not check_redis_connection():
+        return answer_question(query)
 
     try:
         cached_result = get_semantic_cache(query)
