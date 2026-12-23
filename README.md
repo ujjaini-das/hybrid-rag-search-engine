@@ -19,11 +19,11 @@ The Business Intelligence pipeline supports structured data ingestion, data clea
 
 ### 1. Main Dashboard
 
-![Main Dashboard](screenshots/dashboard.png)
+![Main Dashboard](screenshots/home-page.png)
 
 ### 2. RAG Search Results
 
-![RAG Search Results](screenshots/rag-search-results.png)
+![RAG Search Results](screenshots/search-results.png)
 
 ### 3. Evaluation Dashboard
 
