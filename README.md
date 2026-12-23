@@ -10,11 +10,28 @@ The Business Intelligence pipeline supports structured data ingestion, data clea
 
 - **Frontend:** https://hybrid-rag-search-engine-1.onrender.com
 - **Backend API:** https://hybrid-rag-search-engine-6v2g.onrender.com
+- **API Documentation:** https://hybrid-rag-search-engine-6v2g.onrender.com/docs
 - **GitHub:** https://github.com/ujjaini-das/hybrid-rag-search-engine
 
 > The backend uses Render's free tier and may experience cold starts after periods of inactivity.
 
+## Project Screenshots
+
+### 1. Main Dashboard
+
+![Main Dashboard](screenshots/dashboard.png)
+
+### 2. RAG Search Results
+
+![RAG Search Results](screenshots/rag-search-results.png)
+
+### 3. Evaluation Dashboard
+
+![Evaluation Dashboard](screenshots/evaluation-dashboard.png)
+
 ## Project Highlights
+
+### Hybrid RAG Search Engine
 
 - Hybrid semantic and keyword-based document retrieval.
 - Reciprocal Rank Fusion for combining search results.
@@ -22,15 +39,31 @@ The Business Intelligence pipeline supports structured data ingestion, data clea
 - LLM-powered answers with retrieved source information.
 - Redis semantic caching with graceful fallback.
 - Streaming search responses.
+- Search history and query analytics.
+- Retrieval evaluation and benchmark comparison.
+
+### Business Intelligence Pipeline
+
 - CSV and Excel structured-data ingestion.
 - Data cleaning, validation, and duplicate detection.
 - Fuzzy entity matching and conflict detection.
 - Rule-based business classification with ML fallback.
+- Confidence-based classification decisions.
 - Manual-review handling for uncertain predictions.
 - SQLite persistence using SQLAlchemy.
 - Batch-level processing statistics and logs.
-- Retrieval and Business Intelligence evaluation reports.
-- Automated backend and frontend tests.
+- Business Intelligence evaluation reports.
+
+### Dashboard
+
+- React-based interactive interface.
+- Graphite and teal glassmorphism design.
+- Dark and light theme support.
+- Responsive layout.
+- Search history and analytics.
+- Retrieval evaluation dashboard.
+
+---
 
 ## Architecture
 
@@ -114,6 +147,8 @@ flowchart TD
     P --> Q[Batch Statistics and Evaluation]
 ```
 
+---
+
 ## Technology Stack
 
 | Layer | Technologies |
@@ -135,6 +170,8 @@ flowchart TD
 | Testing | Pytest, Vitest, React Testing Library |
 | CI/CD | GitHub Actions |
 | Deployment | Render |
+
+---
 
 ## Project Structure
 
@@ -158,7 +195,8 @@ hybrid-rag-search-engine/
 │   │   ├── retrieval/
 │   │   ├── routes/
 │   │   ├── services/
-│   │   └── storage/
+│   │   ├── storage/
+│   │   └── main.py
 │   │
 │   ├── data/
 │   ├── evaluation_reports/
@@ -170,30 +208,41 @@ hybrid-rag-search-engine/
 │
 ├── frontend/
 │   ├── src/
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   ├── ThemeToggle.jsx
+│   │   └── ThemeToggle.css
 │   ├── package.json
 │   └── vite.config.js
 │
 ├── screenshots/
+│   ├── dashboard.png
+│   ├── rag-search-results.png
+│   └── evaluation-dashboard.png
+│
 ├── .github/
 │   └── workflows/
 │       └── tests.yml
 │
 ├── docker-compose.yml
-├── project_structure.txt
+├── .gitignore
 └── README.md
 ```
+
+---
 
 ## Getting Started
 
 ### Prerequisites
 
-- Python 3.12 recommended
-- Node.js and npm
-- Docker Desktop (for Docker-based services)
-- Gemini API key
-- Groq API key
-- Qdrant instance
-- Redis instance (optional; caching gracefully falls back when unavailable)
+- Python 3.12 recommended.
+- Node.js and npm.
+- Git.
+- Docker Desktop.
+- Gemini API key.
+- Groq API key.
+- Qdrant instance.
+- Redis instance (optional; caching gracefully falls back when unavailable).
 
 ### 1. Clone the Repository
 
@@ -207,6 +256,10 @@ cd hybrid-rag-search-engine
 
 Create a `.env` file inside the `backend` directory.
 
+Use `backend/.env.example` as the reference for the required variable names.
+
+Typical configuration:
+
 ```env
 GROQ_API_KEY=your_groq_api_key
 GEMINI_API_KEY=your_gemini_api_key
@@ -217,53 +270,57 @@ QDRANT_API_KEY=
 REDIS_URL=redis://localhost:6379
 ```
 
-Use the appropriate service URLs for your deployment environment. Docker Compose service names such as `qdrant` and `redis` should be used when the backend runs inside the same Docker Compose network.
+Use the appropriate service URLs for your environment. Docker Compose service names such as `qdrant` and `redis` should be used when the backend runs inside the same Docker Compose network.
 
 Never commit API keys or your `.env` file.
 
 ### 3. Install Backend Dependencies
 
-From the project root:
+From the project root, open PowerShell:
 
 ```powershell
 cd backend
 
-python -m venv venv
+python -m venv ..\venv
 
-.\venv\Scripts\Activate.ps1
+..\venv\Scripts\Activate.ps1
 
 python -m pip install -r requirements.txt
 ```
 
 ### 4. Start Backend Services
 
-Start Qdrant and Redis using Docker Compose from the project root:
+Open Docker Desktop.
+
+From the project root, start Qdrant and Redis:
 
 ```powershell
 docker compose up -d qdrant redis
 ```
 
-Start FastAPI from the backend directory:
+Start the FastAPI backend from the `backend` directory:
 
 ```powershell
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
 Backend API:
 
 ```text
-http://localhost:8000
+http://127.0.0.1:8000
 ```
 
 Interactive API documentation:
 
 ```text
-http://localhost:8000/docs
+http://127.0.0.1:8000/docs
 ```
 
 ### 5. Initialize Document Storage
 
-Initialize the document collection and ingest the documents using the project's storage initialization workflow:
+The RAG search system requires its document collection and indexed documents to be available in Qdrant.
+
+Use the project's existing document ingestion and storage initialization workflow. If your checkout includes the following initialization module, it can be used:
 
 ```powershell
 python -m app.storage.test_qdrant_storage
@@ -279,8 +336,6 @@ Open another terminal:
 cd frontend
 
 npm install
-
-npm run dev
 ```
 
 Create `frontend/.env.local`:
@@ -289,11 +344,19 @@ Create `frontend/.env.local`:
 VITE_API_BASE_URL=http://127.0.0.1:8000
 ```
 
+Start the frontend:
+
+```powershell
+npm run dev
+```
+
 Open:
 
 ```text
 http://localhost:5173
 ```
+
+---
 
 ## API Documentation
 
@@ -381,6 +444,8 @@ Batch records support pagination:
 GET /api/business-intelligence/batches/{batch_id}/records?limit=20&offset=0
 ```
 
+---
+
 ## Business Intelligence Features
 
 ### 1. Structured Data Ingestion
@@ -420,6 +485,8 @@ GET /api/business-intelligence/batches/{batch_id}/records?limit=20&offset=0
 - Batch-level processing statistics.
 - Record retrieval with pagination.
 
+---
+
 ## Retrieval Evaluation
 
 The RAG retrieval benchmark compares four retrieval strategies using:
@@ -439,7 +506,7 @@ The RAG retrieval benchmark compares four retrieval strategies using:
 | nDCG@3 | 0.9521 | 0.9815 | **0.9850** | 0.9802 |
 | MRR | 0.9389 | 0.9806 | **0.9833** | 0.9750 |
 | Average Latency | 1.0622s | 0.0004s | 0.9902s | 1.3215s |
-| p95 Latency | 1.6137s | 0.0005s | 1.2900s | 1.7090s |
+| P95 Latency | 1.6137s | 0.0005s | 1.2900s | 1.7090s |
 
 ### Observations
 
@@ -458,6 +525,8 @@ Full benchmark report:
 ```text
 backend/evaluation_reports/retrieval_comparison.json
 ```
+
+---
 
 ## Business Intelligence Evaluation
 
@@ -491,6 +560,8 @@ Reports are available in:
 backend/evaluation_reports/
 ```
 
+---
+
 ## RAGAS Evaluation
 
 A separate preliminary experiment was conducted to inspect answer quality.
@@ -505,11 +576,13 @@ A separate preliminary experiment was conducted to inspect answer quality.
 
 This was a separate preliminary experiment using a smaller dataset, not the 60-query retrieval benchmark. It should not be treated as a comprehensive production answer-quality evaluation.
 
+---
+
 ## Automated Testing
 
 ### Backend
 
-Framework: Pytest
+Framework: Pytest.
 
 The backend suite contains **113 automated tests**, covering:
 
@@ -526,11 +599,9 @@ The backend suite contains **113 automated tests**, covering:
 - Evaluation workflows.
 - Business Intelligence API integration.
 
-Run the backend tests:
+Run the backend tests from the `backend` directory:
 
-```bash
-cd backend
-
+```powershell
 python -m pytest tests -v
 ```
 
@@ -544,19 +615,27 @@ Latest local verification:
 
 Framework: Vitest and React Testing Library.
 
-Run frontend tests:
+Run frontend tests from the `frontend` directory:
 
-```bash
-cd frontend
-
+```powershell
 npm test
+```
+
+Latest local verification:
+
+```text
+5 passed, 0 failed
 ```
 
 Build the frontend:
 
-```bash
+```powershell
 npm run build
 ```
+
+The production build completed successfully in local verification.
+
+---
 
 ## Continuous Integration
 
@@ -576,6 +655,10 @@ Workflow configuration:
 ```text
 .github/workflows/tests.yml
 ```
+
+The workflow was successfully verified after the project upgrade.
+
+---
 
 ## Limitations
 
@@ -599,6 +682,8 @@ Workflow configuration:
 - Expand manual-review workflows.
 - Explore more advanced agentic retrieval workflows.
 
+---
+
 ## Author
 
 **Ujjaini Das**
@@ -606,3 +691,7 @@ Workflow configuration:
 B.Tech Computer Science and Engineering
 
 GitHub: https://github.com/ujjaini-das
+
+---
+
+*Built as an end-to-end project exploring hybrid information retrieval, AI-powered question answering, structured data processing, entity resolution, and business intelligence.*
