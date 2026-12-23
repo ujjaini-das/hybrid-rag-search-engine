@@ -1,97 +1,120 @@
-# 🔎 Hybrid RAG & Agentic Search Engine
+# Hybrid RAG & Business Intelligence Platform
 
-A full-stack Retrieval-Augmented Generation (RAG) application that combines semantic search, BM25 keyword search, Reciprocal Rank Fusion (RRF), optional Cross-Encoder reranking, and LLM-powered answer generation with source citations.
+A full-stack AI application combining **Hybrid Retrieval-Augmented Generation (RAG)** with a structured Business Intelligence data-processing pipeline.
 
-The project also includes a query-routing layer, streaming responses, Redis-based semantic caching with graceful fallback, and a retrieval evaluation dashboard.
+The RAG engine combines semantic search, BM25 keyword retrieval, Reciprocal Rank Fusion (RRF), optional Cross-Encoder reranking, and LLM-powered answer generation with source citations.
 
-## 🚀 Live Demo
+The Business Intelligence pipeline supports structured data ingestion, data cleaning, entity resolution, business classification, batch processing, and evaluation through REST APIs.
+
+## Live Demo
 
 - **Frontend:** https://hybrid-rag-search-engine-1.onrender.com
 - **Backend API:** https://hybrid-rag-search-engine-6v2g.onrender.com
-- **GitHub Repository:** https://github.com/ujjaini-das/hybrid-rag-search-engine
+- **GitHub:** https://github.com/ujjaini-das/hybrid-rag-search-engine
 
-> **Note:** The backend is hosted on Render's free tier and may spin down after inactivity. The first request after inactivity can take longer while the service starts.
+> The backend uses Render's free tier and may experience cold starts after periods of inactivity.
 
-## 📸 Application Preview
+## Project Highlights
 
-The application provides a search interface where users can submit questions, receive generated answers, and inspect the retrieved source documents.
-
-It also includes search history, analytics, and a retrieval benchmark dashboard.
-
-## ✨ Features
-
-### Hybrid Retrieval
-- Semantic search using Gemini embeddings.
-- Keyword search using BM25.
-- Reciprocal Rank Fusion (RRF) to combine retrieval results.
+- Hybrid semantic and keyword-based document retrieval.
+- Reciprocal Rank Fusion for combining search results.
 - Optional Cross-Encoder reranking.
-- Configurable retrieval limits.
+- LLM-powered answers with retrieved source information.
+- Redis semantic caching with graceful fallback.
+- Streaming search responses.
+- CSV and Excel structured-data ingestion.
+- Data cleaning, validation, and duplicate detection.
+- Fuzzy entity matching and conflict detection.
+- Rule-based business classification with ML fallback.
+- Manual-review handling for uncertain predictions.
+- SQLite persistence using SQLAlchemy.
+- Batch-level processing statistics and logs.
+- Retrieval and Business Intelligence evaluation reports.
+- Automated backend and frontend tests.
 
-### RAG Answer Generation
-- Context-aware answer generation using Groq.
-- Source-aware responses.
-- Retrieved document chunks displayed alongside answers.
-- Source citations in generated responses.
+## Architecture
 
-### Query Routing
-- Basic query-routing logic to direct queries through the search pipeline.
-- Integration with the RAG answer-generation workflow.
-
-### Semantic Caching
-- Redis-based semantic caching.
-- Stores generated answers and their sources.
-- Returns cached results when a suitable cached query is available.
-- Gracefully bypasses caching when Redis is unavailable.
-
-### Streaming
-- Streaming search endpoint for incremental response delivery.
-
-### Evaluation Dashboard
-- Retrieval benchmark results for 60 queries.
-- Comparison of semantic, BM25, hybrid, and reranked retrieval.
-- Precision@K, Recall@K, nDCG@K, MRR, and latency metrics.
-- Search analytics and history.
-
-### Document Processing
-- Supports TXT, Markdown, PDF, and HTML documents.
-- Document chunking with configurable chunk size and overlap.
-- Embedding generation and vector storage.
-
-## 🏗️ Architecture
+### Overall System
 
 ```mermaid
 flowchart TD
-    A[User Query] --> B[React Frontend]
+    A[User] --> B[React Frontend]
     B --> C[FastAPI Backend]
 
-    C --> D{Redis Cache Available?}
-    D -->|Cache hit| N[Cached Answer with Sources]
-    D -->|Cache miss or unavailable| E[Query Routing]
+    C --> D[RAG Search API]
+    C --> E[Business Intelligence APIs]
 
-    E --> F[Semantic Search]
-    E --> G[BM25 Keyword Search]
+    D --> F[Semantic Search]
+    D --> G[BM25 Search]
 
-    F --> H[Gemini Query Embedding]
-    H --> I[Qdrant Vector Search]
+    F --> H[Qdrant]
+    H --> I[RRF Fusion]
+    G --> I
 
-    I --> J[Reciprocal Rank Fusion]
-    G --> J
+    I --> J[Cross Encoder Reranking]
+    J --> K[Context Construction]
+    K --> L[Groq LLM]
+    L --> M[Answer with Sources]
 
-    J --> K[Optional Cross-Encoder Reranking]
-    K --> L[Context Construction]
-    L --> M[Groq LLM]
-    M --> O[Answer with Source Citations]
-
-    O -. Save result when Redis is available .-> D
-    N --> P[Return Response to Frontend]
-    O --> P
-
-    Q[Technical Documents] --> R[Document Loading and Chunking]
-    R --> S[Gemini Document Embeddings]
-    S --> I
+    E --> N[Structured Ingestion]
+    N --> O[Data Cleaning and Validation]
+    O --> P[Entity Resolution]
+    P --> Q[Business Classification]
+    Q --> R[SQLite Database]
+    R --> S[Batch Statistics and Evaluation]
 ```
 
-## 🛠️ Tech Stack
+### RAG Retrieval Pipeline
+
+```mermaid
+flowchart TD
+    A[User Query] --> B[Query Routing]
+    B --> C[Semantic Retrieval]
+    B --> D[BM25 Retrieval]
+
+    C --> E[Qdrant Vector Search]
+    E --> F[Reciprocal Rank Fusion]
+    D --> F
+
+    F --> G[Optional Cross Encoder]
+    G --> H[Retrieved Context]
+    H --> I[Groq LLM]
+    I --> J[Generated Answer and Sources]
+```
+
+### Business Intelligence Pipeline
+
+```mermaid
+flowchart TD
+    A[CSV / XLSX / XLS Upload] --> B[Structured File Loader]
+    B --> C[Data Cleaning]
+    C --> D[Validation and Duplicate Detection]
+    D --> E[Normalized Business Records]
+
+    E --> F[Entity Resolution]
+    F --> G{Match Confidence}
+
+    G -->|High Confidence| H[Automatic Match]
+    G -->|Uncertain| I[Manual Review]
+    G -->|No Match| J[Unmatched Record]
+
+    E --> K[Business Classification]
+    K --> L[Rule Based Classification]
+    L --> M{Classification Confidence}
+
+    M -->|High Confidence| N[Classified Record]
+    M -->|Uncertain| O[ML Fallback / Manual Review]
+
+    H --> P[SQLite Persistence]
+    I --> P
+    J --> P
+    N --> P
+    O --> P
+
+    P --> Q[Batch Statistics and Evaluation]
+```
+
+## Technology Stack
 
 | Layer | Technologies |
 |---|---|
@@ -104,28 +127,42 @@ flowchart TD
 | Hybrid Retrieval | Reciprocal Rank Fusion |
 | Reranking | Sentence Transformers Cross-Encoder |
 | Caching | Redis |
-| Evaluation | Custom retrieval metrics, RAGAS |
+| Structured Data | Pandas, OpenPyXL, xlrd |
+| Entity Resolution | RapidFuzz |
+| Classification | Rule-based classification, scikit-learn |
+| Database | SQLite, SQLAlchemy |
+| Evaluation | Custom retrieval and Business Intelligence metrics |
 | Testing | Pytest, Vitest, React Testing Library |
 | CI/CD | GitHub Actions |
 | Deployment | Render |
 
-## 📂 Project Structure
+## Project Structure
 
 ```text
 hybrid-rag-search-engine/
 │
 ├── backend/
 │   ├── app/
+│   │   ├── agents/
 │   │   ├── cache/
+│   │   ├── classification/
+│   │   ├── data_quality/
+│   │   ├── database/
 │   │   ├── embeddings/
+│   │   ├── entity_resolution/
 │   │   ├── evaluation/
+│   │   ├── ingestion/
 │   │   ├── llm/
+│   │   ├── rag/
+│   │   ├── reranking/
+│   │   ├── retrieval/
 │   │   ├── routes/
-│   │   ├── search/
+│   │   ├── services/
 │   │   └── storage/
 │   │
 │   ├── data/
 │   ├── evaluation_reports/
+│   ├── sample_data/
 │   ├── tests/
 │   ├── .env.example
 │   ├── Dockerfile
@@ -136,27 +173,27 @@ hybrid-rag-search-engine/
 │   ├── package.json
 │   └── vite.config.js
 │
+├── screenshots/
 ├── .github/
 │   └── workflows/
 │       └── tests.yml
 │
 ├── docker-compose.yml
+├── project_structure.txt
 └── README.md
 ```
 
-## ⚙️ Getting Started
+## Getting Started
 
 ### Prerequisites
 
-Install the following:
-
-- Python 3.12
+- Python 3.12 recommended
 - Node.js and npm
-- Docker Desktop
+- Docker Desktop (for Docker-based services)
 - Gemini API key
 - Groq API key
-- Qdrant instance or local Qdrant through Docker Compose
-- Redis instance or local Redis through Docker Compose
+- Qdrant instance
+- Redis instance (optional; caching gracefully falls back when unavailable)
 
 ### 1. Clone the Repository
 
@@ -166,153 +203,121 @@ git clone https://github.com/ujjaini-das/hybrid-rag-search-engine.git
 cd hybrid-rag-search-engine
 ```
 
-### 2. Configure Backend Environment Variables
+### 2. Configure Environment Variables
 
-Navigate to the backend directory:
-
-```bash
-cd backend
-```
-
-Create a `.env` file in the backend directory.
-
-Add the following configuration:
+Create a `.env` file inside the `backend` directory.
 
 ```env
 GROQ_API_KEY=your_groq_api_key
 GEMINI_API_KEY=your_gemini_api_key
 
-QDRANT_URL=http://qdrant:6333
+QDRANT_URL=http://localhost:6333
 QDRANT_API_KEY=
 
-REDIS_URL=redis://redis:6379
+REDIS_URL=redis://localhost:6379
 ```
 
-Replace the placeholder API keys with your own credentials.
+Use the appropriate service URLs for your deployment environment. Docker Compose service names such as `qdrant` and `redis` should be used when the backend runs inside the same Docker Compose network.
 
-**Important:** These Qdrant and Redis URLs use the Docker Compose service names. They are appropriate when running the backend inside Docker Compose.
+Never commit API keys or your `.env` file.
 
-When using a hosted Qdrant instance, configure `QDRANT_URL` and `QDRANT_API_KEY` with the values provided by your Qdrant hosting provider.
+### 3. Install Backend Dependencies
 
-Do not commit your `.env` file or expose API keys in your repository.
+From the project root:
 
-### 3. Start Backend Services with Docker
+```powershell
+cd backend
 
-From the project root directory:
+python -m venv venv
 
-```bash
-docker compose up --build -d
+.\venv\Scripts\Activate.ps1
+
+python -m pip install -r requirements.txt
 ```
 
-This starts:
+### 4. Start Backend Services
 
-- FastAPI backend
-- Qdrant
-- Redis
+Start Qdrant and Redis using Docker Compose from the project root:
 
-Check the running containers:
-
-```bash
-docker compose ps
+```powershell
+docker compose up -d qdrant redis
 ```
 
-### 4. Initialize Qdrant and Ingest Documents
+Start FastAPI from the backend directory:
 
-Run the Qdrant storage initialization module:
-
-```bash
-docker compose exec backend python -m app.storage.test_qdrant_storage
+```powershell
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-This process loads the documents from the data directory, creates chunks, generates embeddings, initializes the Qdrant collection, and stores the document vectors.
+Backend API:
 
-The process requires a valid Gemini API key and a reachable Qdrant instance.
+```text
+http://localhost:8000
+```
 
-### 5. Start the Frontend
+Interactive API documentation:
 
-Open another terminal and navigate to the frontend directory:
+```text
+http://localhost:8000/docs
+```
 
-```bash
+### 5. Initialize Document Storage
+
+Initialize the document collection and ingest the documents using the project's storage initialization workflow:
+
+```powershell
+python -m app.storage.test_qdrant_storage
+```
+
+This requires valid embedding credentials and a reachable Qdrant instance.
+
+### 6. Start the Frontend
+
+Open another terminal:
+
+```powershell
 cd frontend
-```
 
-Install dependencies:
-
-```bash
 npm install
+
+npm run dev
 ```
 
-Before starting Vite, create a `.env.local` file inside the frontend directory:
+Create `frontend/.env.local`:
 
 ```env
 VITE_API_BASE_URL=http://127.0.0.1:8000
 ```
 
-Start the development server:
-
-```bash
-npm run dev
-```
-
-Open the application:
+Open:
 
 ```text
 http://localhost:5173
 ```
 
-The frontend communicates with the FastAPI backend running on port 8000.
+## API Documentation
 
-### Running the Backend Without Docker
-
-If you prefer to run FastAPI directly on your local machine, create and activate a Python virtual environment from the backend directory.
-
-```bash
-python -m venv venv
-```
-
-Windows PowerShell:
-
-```powershell
-.\venv\Scripts\Activate.ps1
-```
-
-Install the dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-For a locally hosted setup, use:
-
-```env
-QDRANT_URL=http://localhost:6333
-REDIS_HOST=localhost
-REDIS_PORT=6379
-```
-
-Alternatively, configure Redis using:
-
-```env
-REDIS_URL=redis://localhost:6379
-```
-
-Start the backend:
-
-```bash
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
-```
-
-Make sure Qdrant and Redis are running and reachable before using their respective features.
-
-## 🔌 API Endpoints
+### Existing RAG APIs
 
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/` | Backend welcome endpoint |
-| GET | `/health` | Backend health check |
+| GET | `/health` | Health check |
 | POST | `/api/search` | Search and generate a RAG answer |
-| POST | `/api/search/stream` | Stream a search response |
-| GET | `/api/evaluation` | Retrieve evaluation report |
+| POST | `/api/search/stream` | Stream search responses |
+| GET | `/api/evaluation` | Retrieve RAG evaluation results |
+
+### Business Intelligence APIs
+
+All Business Intelligence endpoints use the `/api/business-intelligence` prefix.
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/business-intelligence/ingest` | Upload and process CSV or Excel data |
+| POST | `/api/business-intelligence/entity-resolution` | Upload two datasets for entity matching |
+| GET | `/api/business-intelligence/batches/{batch_id}` | Retrieve batch processing statistics |
+| GET | `/api/business-intelligence/batches/{batch_id}/records` | Retrieve batch records with pagination |
+| GET | `/api/business-intelligence/evaluation` | Retrieve consolidated BI evaluation |
 
 ### Example Search Request
 
@@ -321,26 +326,109 @@ POST /api/search
 Content-Type: application/json
 ```
 
-Request body:
-
 ```json
 {
   "query": "How does FastAPI work?"
 }
 ```
 
-The response contains the generated answer and retrieved source information.
+### Structured Data Ingestion
 
-## 📊 Retrieval Evaluation
+Endpoint:
 
-The retrieval benchmark compares four retrieval strategies using a dataset of:
+```text
+POST /api/business-intelligence/ingest
+```
 
-- **60 unique queries**
-- **14 documents**
-- **46 document chunks**
-- **K values:** 1, 3, 5, and 10
+Request: `multipart/form-data`
 
-The evaluation uses source-level relevance judgments.
+| Field | Type | Description |
+|---|---|---|
+| file | File | CSV, XLSX, or XLS file |
+| batch_id | String | Optional batch identifier |
+
+The API returns ingestion statistics, validation results, classification information, and batch details.
+
+### Entity Resolution
+
+Endpoint:
+
+```text
+POST /api/business-intelligence/entity-resolution
+```
+
+Request: `multipart/form-data`
+
+| Field | Type | Description |
+|---|---|---|
+| dataset_a | File | First structured dataset |
+| dataset_b | File | Second structured dataset |
+| batch_id | String | Optional batch identifier |
+
+The response includes matching summaries, automatic matches, unmatched records, and records requiring manual review.
+
+### Batch Tracking
+
+Example:
+
+```text
+GET /api/business-intelligence/batches/{batch_id}
+```
+
+Batch records support pagination:
+
+```text
+GET /api/business-intelligence/batches/{batch_id}/records?limit=20&offset=0
+```
+
+## Business Intelligence Features
+
+### 1. Structured Data Ingestion
+
+- CSV and Excel file support.
+- Structured record loading.
+- Required-column validation.
+- Data normalization and cleaning.
+- Missing-value handling.
+- Duplicate detection.
+- Type validation.
+
+### 2. Entity Resolution
+
+- Business name normalization.
+- Address normalization.
+- Phone-number normalization.
+- Fuzzy matching using RapidFuzz.
+- Match confidence scoring.
+- Detection of conflicting attributes.
+- Automatic matching and manual-review decisions.
+
+### 3. Business Classification
+
+- Rule-based category classification.
+- Machine-learning fallback for uncertain cases.
+- Confidence-based classification decisions.
+- Manual-review handling for ambiguous or low-confidence records.
+
+### 4. Database and Batch Processing
+
+- SQLite persistence through SQLAlchemy.
+- Raw and cleaned record storage.
+- Classification results.
+- Entity match records.
+- Processing logs.
+- Batch-level processing statistics.
+- Record retrieval with pagination.
+
+## Retrieval Evaluation
+
+The RAG retrieval benchmark compares four retrieval strategies using:
+
+- 60 unique queries.
+- 14 documents.
+- 46 document chunks.
+- K values of 1, 3, 5, and 10.
+- Source-level relevance judgments.
 
 ### Benchmark Results
 
@@ -353,27 +441,59 @@ The evaluation uses source-level relevance judgments.
 | Average Latency | 1.0622s | 0.0004s | 0.9902s | 1.3215s |
 | p95 Latency | 1.6137s | 0.0005s | 1.2900s | 1.7090s |
 
-### Key Observations
+### Observations
 
-- Hybrid RRF achieved the highest nDCG@3 and MRR on this evaluation dataset.
-- BM25 performed strongly on the evaluated queries and had the lowest measured retrieval latency.
+- Hybrid RRF achieved the highest nDCG@3 and MRR in this benchmark.
+- BM25 performed strongly and had the lowest measured query latency.
 - Semantic search provided strong retrieval performance.
-- Cross-Encoder reranking did not improve the measured ranking metrics on this particular dataset.
-- The reranking stage also introduced additional latency.
+- Cross-Encoder reranking did not improve ranking metrics on this particular dataset.
+- Reranking introduced additional latency.
 
-**Latency interpretation:** These measurements are not a perfectly equivalent comparison. Semantic and hybrid retrieval include embedding and vector-search operations, while BM25 does not require an embedding API call. BM25 index construction is excluded from the reported query latency. Cross-Encoder model loading may be included in its first query.
+Latency measurements are not perfectly equivalent: semantic and hybrid retrieval include embedding and vector-search operations, while BM25 does not require an embedding API call. BM25 index construction is excluded from the reported query latency.
 
-These results describe the current evaluation dataset and should not be interpreted as a guarantee of performance on every document collection or query distribution.
+These results describe the current evaluation dataset and should not be interpreted as a guarantee of performance on larger or different datasets.
 
-The complete benchmark report is available at:
+Full benchmark report:
 
 ```text
 backend/evaluation_reports/retrieval_comparison.json
 ```
 
-## 🧪 RAGAS Evaluation
+## Business Intelligence Evaluation
 
-RAGAS and additional custom checks were used in a separate preliminary experiment to inspect answer quality.
+The project includes separate evaluation modules for:
+
+- Business classification.
+- Entity resolution.
+- Data quality.
+- Database pipeline reconciliation.
+
+### Current Controlled Evaluation Results
+
+| Evaluation | Result |
+|---|---:|
+| Classification accuracy | 0.7143 |
+| Classification macro F1 | 0.8143 |
+| Classification manual-review rate | 28.57% |
+| Entity resolution precision | 1.0000 |
+| Entity resolution recall | 1.0000 |
+| Entity resolution F1 | 1.0000 |
+| Data quality F1 | 1.0000 |
+| Database pipeline reconciliation | Passed |
+
+**Evaluation context:** These Business Intelligence metrics come from small controlled or synthetic evaluation datasets. They demonstrate the implemented evaluation workflows and should not be interpreted as production-scale performance.
+
+The classification benchmark contains 21 examples. The entity-resolution evaluation uses 12 controlled pairs. Data-quality and database results also use small test fixtures.
+
+Reports are available in:
+
+```text
+backend/evaluation_reports/
+```
+
+## RAGAS Evaluation
+
+A separate preliminary experiment was conducted to inspect answer quality.
 
 | Evaluation | Result |
 |---|---:|
@@ -383,30 +503,30 @@ RAGAS and additional custom checks were used in a separate preliminary experimen
 | Custom Context Precision | 0.8333 |
 | Custom Context Recall | 1.0000 |
 
-The results demonstrate that the evaluation setup can distinguish relevant from irrelevant answers and identify an unsupported answer.
+This was a separate preliminary experiment using a smaller dataset, not the 60-query retrieval benchmark. It should not be treated as a comprehensive production answer-quality evaluation.
 
-**Note:** This was a separate preliminary experiment using a smaller dataset. It is not the same experiment as the 60-query retrieval benchmark. These results should not be treated as a comprehensive evaluation of production answer quality.
+## Automated Testing
 
-## 🧪 Testing
-
-The project includes automated backend and frontend tests.
-
-### Backend Tests
+### Backend
 
 Framework: Pytest
 
-**23 automated tests** covering:
+The backend suite contains **113 automated tests**, covering:
 
-- Retrieval metric calculations.
-- Precision@K, Recall@K, MRR, and nDCG@K.
-- API health and endpoint responses.
-- Search success and error handling.
-- Streaming search behavior.
-- Semantic cache hits.
-- Redis unavailable fallback.
-- Cache read and write failures.
+- API endpoints and request validation.
+- Search and streaming behavior.
+- Cache hits and failure fallback.
+- Retrieval metrics.
+- Structured ingestion.
+- Data cleaning and validation.
+- Entity resolution.
+- Business classification.
+- Database operations.
+- Batch processing.
+- Evaluation workflows.
+- Business Intelligence API integration.
 
-Run backend tests:
+Run the backend tests:
 
 ```bash
 cd backend
@@ -414,17 +534,15 @@ cd backend
 python -m pytest tests -v
 ```
 
-### Frontend Tests
+Latest local verification:
 
-Framework: Vitest and React Testing Library
+```text
+113 passed, 0 failed
+```
 
-**5 automated tests** covering:
+### Frontend
 
-- Dashboard rendering.
-- Evaluation data loading.
-- Search suggestion behavior.
-- Successful search results and source display.
-- Failed search error handling.
+Framework: Vitest and React Testing Library.
 
 Run frontend tests:
 
@@ -434,15 +552,15 @@ cd frontend
 npm test
 ```
 
-### Frontend Production Build
+Build the frontend:
 
 ```bash
 npm run build
 ```
 
-## 🔄 Continuous Integration
+## Continuous Integration
 
-GitHub Actions runs backend and frontend tests automatically on pushes and pull requests targeting the `main` branch.
+GitHub Actions runs automated backend and frontend tests on pushes and pull requests targeting `main`.
 
 The workflow includes:
 
@@ -459,56 +577,32 @@ Workflow configuration:
 .github/workflows/tests.yml
 ```
 
-## 🌐 Deployment
+## Limitations
 
-The application is deployed using Render.
-
-| Component | Deployment |
-|---|---|
-| Frontend | Render Static Site |
-| Backend | Render Web Service |
-| Vector Database | Hosted Qdrant |
-| LLM | Groq |
-| Embeddings | Gemini |
-
-### Production Configuration
-
-The deployed backend uses Gemini embeddings to reduce memory consumption and avoid the heavier local embedding model requirements.
-
-The Cross-Encoder reranker is optional and disabled by default to reduce memory usage on the free hosting environment.
-
-**Redis production status:** Redis semantic caching is implemented and tested locally. However, a `REDIS_URL` is not currently configured in the deployed Render backend. Therefore, production requests bypass Redis and use the regular RAG pipeline. Redis caching should not be considered active in the live deployment.
-
-The frontend uses the deployed backend URL through the `VITE_API_BASE_URL` environment variable.
-
-## ⚠️ Limitations
-
-- The retrieval benchmark currently uses a relatively small document collection and query dataset.
-- Benchmark results may vary with different datasets and query distributions.
+- The retrieval benchmark uses a relatively small document collection and query dataset.
+- Evaluation results may vary with different documents and query distributions.
 - Cross-Encoder reranking adds computational overhead.
-- The free hosting environment may experience cold starts.
-- Redis caching is not enabled in the current production deployment.
+- Business Intelligence evaluation datasets are small and controlled.
 - The query-routing layer provides basic routing functionality rather than a fully autonomous agent.
-- RAGAS results are preliminary and require a larger evaluation dataset for stronger conclusions.
+- Redis caching gracefully falls back when Redis is unavailable.
+- The hosted free-tier environment may experience cold starts.
+- Production-scale performance and classification generalization require broader real-world evaluation.
 
-## 🔮 Future Improvements
+## Future Improvements
 
-- Expand the evaluation dataset with more diverse queries and documents.
+- Expand retrieval evaluation with larger and more diverse datasets.
 - Improve query rewriting and routing.
-- Evaluate retrieval performance on larger document collections.
-- Add more robust answer-quality and faithfulness evaluation.
-- Enable and verify Redis caching in production when a suitable Redis service is available.
+- Evaluate entity resolution on larger real-world datasets.
+- Improve classification generalization and confidence calibration.
+- Add more comprehensive answer-quality and faithfulness evaluation.
 - Improve observability and request-level performance monitoring.
+- Expand manual-review workflows.
 - Explore more advanced agentic retrieval workflows.
 
-## 👩‍💻 Author
+## Author
 
 **Ujjaini Das**
 
 B.Tech Computer Science and Engineering
 
 GitHub: https://github.com/ujjaini-das
-
----
-
-⭐ If you find this project interesting, consider giving the repository a star!

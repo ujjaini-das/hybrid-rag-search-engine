@@ -1,0 +1,482 @@
+{
+    "project": "Hybrid RAG Search Engine - Business Intelligence Evaluation",
+    "generated_at": "2026-12-23T09:32:38.981252+00:00",
+    "classification": {
+        "metrics": {
+            "total_records": 21,
+            "accuracy": 0.7142857142857143,
+            "macro_precision": 1.0,
+            "macro_recall": 0.7142857142857142,
+            "macro_f1": 0.8142857142857143,
+            "abstention_count": 6,
+            "abstention_rate": 0.2857142857142857,
+            "per_class_metrics": {
+                "Beverage": {
+                    "precision": 1.0,
+                    "recall": 0.6666666666666666,
+                    "f1_score": 0.8,
+                    "support": 3
+                },
+                "Dessert": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1_score": 1.0,
+                    "support": 3
+                },
+                "Education": {
+                    "precision": 1.0,
+                    "recall": 0.6666666666666666,
+                    "f1_score": 0.8,
+                    "support": 3
+                },
+                "Food": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1_score": 1.0,
+                    "support": 3
+                },
+                "Healthcare": {
+                    "precision": 1.0,
+                    "recall": 0.6666666666666666,
+                    "f1_score": 0.8,
+                    "support": 3
+                },
+                "Retail": {
+                    "precision": 1.0,
+                    "recall": 0.6666666666666666,
+                    "f1_score": 0.8,
+                    "support": 3
+                },
+                "Technology": {
+                    "precision": 1.0,
+                    "recall": 0.3333333333333333,
+                    "f1_score": 0.5,
+                    "support": 3
+                }
+            },
+            "confusion_matrix": {
+                "labels": [
+                    "Beverage",
+                    "Dessert",
+                    "Education",
+                    "Food",
+                    "Healthcare",
+                    "Retail",
+                    "Technology",
+                    "__manual_review__"
+                ],
+                "values": [
+                    [
+                        2,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        1
+                    ],
+                    [
+                        0,
+                        3,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+                    [
+                        0,
+                        0,
+                        2,
+                        0,
+                        0,
+                        0,
+                        0,
+                        1
+                    ],
+                    [
+                        0,
+                        0,
+                        0,
+                        3,
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+                    [
+                        0,
+                        0,
+                        0,
+                        0,
+                        2,
+                        0,
+                        0,
+                        1
+                    ],
+                    [
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        2,
+                        0,
+                        1
+                    ],
+                    [
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        1,
+                        2
+                    ],
+                    [
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0
+                    ]
+                ]
+            }
+        },
+        "predictions": [
+            {
+                "description": "Family restaurant serving grilled chicken meals",
+                "predicted_category": "Food",
+                "confidence": 100.0,
+                "method": "rule_based",
+                "status": "classified",
+                "reason": "Reliable rule-based match"
+            },
+            {
+                "description": "Local outlet preparing vegetable noodles and fried rice",
+                "predicted_category": "Food",
+                "confidence": 100.0,
+                "method": "rule_based",
+                "status": "classified",
+                "reason": "Reliable rule-based match"
+            },
+            {
+                "description": "Food delivery service offering burgers and wraps",
+                "predicted_category": "Food",
+                "confidence": 100.0,
+                "method": "rule_based",
+                "status": "classified",
+                "reason": "Reliable rule-based match"
+            },
+            {
+                "description": "Specialty cafe offering iced tea and fresh juices",
+                "predicted_category": "Beverage",
+                "confidence": 100.0,
+                "method": "rule_based",
+                "status": "classified",
+                "reason": "Reliable rule-based match"
+            },
+            {
+                "description": "Coffee counter serving espresso and cold brew",
+                "predicted_category": "Beverage",
+                "confidence": 100.0,
+                "method": "rule_based",
+                "status": "classified",
+                "reason": "Reliable rule-based match"
+            },
+            {
+                "description": "Shop preparing fruit smoothies and milk-based drinks",
+                "predicted_category": null,
+                "confidence": 21.26,
+                "method": "machine_learning",
+                "status": "manual_review",
+                "reason": "ML prediction requires human verification"
+            },
+            {
+                "description": "Bakery preparing muffins and chocolate pastries",
+                "predicted_category": "Dessert",
+                "confidence": 100.0,
+                "method": "rule_based",
+                "status": "classified",
+                "reason": "Reliable rule-based match"
+            },
+            {
+                "description": "Ice cream parlour offering sundaes and gelato",
+                "predicted_category": "Dessert",
+                "confidence": 100.0,
+                "method": "rule_based",
+                "status": "classified",
+                "reason": "Reliable rule-based match"
+            },
+            {
+                "description": "Cake studio making birthday cakes and cookies",
+                "predicted_category": "Dessert",
+                "confidence": 100.0,
+                "method": "rule_based",
+                "status": "classified",
+                "reason": "Reliable rule-based match"
+            },
+            {
+                "description": "Retail outlet selling sportswear and accessories",
+                "predicted_category": "Retail",
+                "confidence": 100.0,
+                "method": "rule_based",
+                "status": "classified",
+                "reason": "Reliable rule-based match"
+            },
+            {
+                "description": "Store offering laptops and computer peripherals",
+                "predicted_category": null,
+                "confidence": 19.93,
+                "method": "machine_learning",
+                "status": "manual_review",
+                "reason": "ML prediction requires human verification"
+            },
+            {
+                "description": "Furniture showroom selling sofas and home furnishings",
+                "predicted_category": "Retail",
+                "confidence": 100.0,
+                "method": "rule_based",
+                "status": "classified",
+                "reason": "Reliable rule-based match"
+            },
+            {
+                "description": "Medical centre providing specialist consultations",
+                "predicted_category": "Healthcare",
+                "confidence": 100.0,
+                "method": "rule_based",
+                "status": "classified",
+                "reason": "Reliable rule-based match"
+            },
+            {
+                "description": "Pathology centre offering blood tests and diagnostics",
+                "predicted_category": null,
+                "confidence": 15.62,
+                "method": "machine_learning",
+                "status": "manual_review",
+                "reason": "ML prediction requires human verification"
+            },
+            {
+                "description": "Medicine store supplying prescription medicines",
+                "predicted_category": "Healthcare",
+                "confidence": 100.0,
+                "method": "rule_based",
+                "status": "classified",
+                "reason": "Reliable rule-based match"
+            },
+            {
+                "description": "Company building mobile applications and software",
+                "predicted_category": "Technology",
+                "confidence": 100.0,
+                "method": "rule_based",
+                "status": "classified",
+                "reason": "Reliable rule-based match"
+            },
+            {
+                "description": "IT firm providing network security services",
+                "predicted_category": null,
+                "confidence": 23.14,
+                "method": "machine_learning",
+                "status": "manual_review",
+                "reason": "ML prediction requires human verification"
+            },
+            {
+                "description": "Business offering data analytics and cloud solutions",
+                "predicted_category": null,
+                "confidence": 20.26,
+                "method": "machine_learning",
+                "status": "manual_review",
+                "reason": "ML prediction requires human verification"
+            },
+            {
+                "description": "Coaching centre preparing students for examinations",
+                "predicted_category": "Education",
+                "confidence": 100.0,
+                "method": "rule_based",
+                "status": "classified",
+                "reason": "Reliable rule-based match"
+            },
+            {
+                "description": "College offering undergraduate degree programmes",
+                "predicted_category": "Education",
+                "confidence": 100.0,
+                "method": "rule_based",
+                "status": "classified",
+                "reason": "Reliable rule-based match"
+            },
+            {
+                "description": "Institute providing vocational and technical courses",
+                "predicted_category": null,
+                "confidence": 17.16,
+                "method": "machine_learning",
+                "status": "manual_review",
+                "reason": "ML prediction requires human verification"
+            }
+        ]
+    },
+    "entity_resolution": {
+        "metrics": {
+            "total_pairs": 12,
+            "true_matches": 6,
+            "true_non_matches": 6,
+            "false_matches": 0,
+            "missed_matches": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "false_match_rate": 0.0,
+            "confusion_matrix": {
+                "labels": [
+                    "non_match",
+                    "match"
+                ],
+                "values": [
+                    [
+                        6,
+                        0
+                    ],
+                    [
+                        0,
+                        6
+                    ]
+                ]
+            }
+        },
+        "manual_review_count": 0,
+        "evaluation_method": "Direct labelled pair evaluation"
+    },
+    "data_quality": {
+        "total_records": 6,
+        "total_columns": 2,
+        "missing_values": {
+            "count": 1,
+            "rate": 0.08333333333333333
+        },
+        "invalid_records": {
+            "actual_count": 3,
+            "detected_count": 3,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "detected_indices": [
+                2,
+                3,
+                4
+            ]
+        },
+        "duplicates": {
+            "count": 1,
+            "rate": 0.16666666666666666,
+            "indices": [
+                5
+            ]
+        },
+        "validation_report": {
+            "is_valid": false,
+            "missing_required_columns": [],
+            "type_errors": {
+                "phone": {
+                    "error": "invalid_values",
+                    "expected": "integer",
+                    "invalid_count": 1
+                }
+            },
+            "invalid_row_indices": [
+                3
+            ]
+        }
+    },
+    "database_pipeline": {
+        "batch_processing_summary": {
+            "batch_id": "consolidated-evaluation-batch",
+            "source_file": "businesses.csv",
+            "total_records": 5,
+            "processed_records": 5,
+            "valid_records": 5,
+            "invalid_records": 0,
+            "classified_records": 4,
+            "manual_review_records": 1,
+            "classification_errors": 0,
+            "duplicate_count": 0,
+            "validation_report": {
+                "is_valid": true,
+                "missing_required_columns": [],
+                "type_errors": {},
+                "invalid_row_indices": []
+            },
+            "cleaning_report": {
+                "original_row_count": 5,
+                "cleaned_row_count": 5,
+                "column_count": 4,
+                "missing_values": {
+                    "name": 0,
+                    "address": 0,
+                    "phone": 0,
+                    "description": 0
+                },
+                "total_missing_values": 0,
+                "duplicate_count": 0,
+                "duplicate_indices": [],
+                "standardized_columns": [
+                    "name",
+                    "address",
+                    "phone",
+                    "description"
+                ]
+            }
+        },
+        "database_metrics": {
+            "batch_id": "consolidated-evaluation-batch",
+            "reconciliation": {
+                "raw_records": 5,
+                "cleaned_records": 5,
+                "classification_records": 5,
+                "missing_cleaned_records": 0,
+                "missing_classification_records": 0,
+                "is_reconciled": true
+            },
+            "statistics": {
+                "valid_records": 5,
+                "invalid_records": 0,
+                "classified_records": 4,
+                "manual_review_records": 1,
+                "entity_matches": 0,
+                "automatic_entity_matches": 0,
+                "entity_manual_reviews": 0
+            },
+            "processing_logs": {
+                "total": 4,
+                "successful": 4,
+                "warnings": 0,
+                "failed": 0,
+                "other": 0,
+                "reliability_rate": 1.0,
+                "stage_counts": {
+                    "batch_processing": {
+                        "success": 1
+                    },
+                    "cleaning": {
+                        "success": 1
+                    },
+                    "ingestion": {
+                        "success": 1
+                    },
+                    "validation": {
+                        "success": 1
+                    }
+                }
+            },
+            "summary_consistency": {
+                "is_consistent": true,
+                "mismatches": {}
+            }
+        },
+        "evaluation_method": "Isolated in-memory SQLite batch evaluation"
+    }
+}

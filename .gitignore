@@ -1,40 +1,39 @@
 
-# Environment variables and secrets
 .env
 .env.*
 !.env.example
 backend/.env
 
-# Python
 __pycache__/
 *.py[cod]
 *.so
 venv/
 venv312/
+.venv/
 .pytest_cache/
+.coverage
+htmlcov/
 
-# Machine learning models and caches
 .cache/
 .huggingface/
 *.pt
 *.pth
 *.bin
 
-# Qdrant local database
 backend/qdrant_storage/
+backend/data/*.db
+backend/data/*.db-wal
+backend/data/*.db-shm
+backend/data/*.db-journal
 
-# Node
 node_modules/
 frontend/node_modules/
 frontend/dist/
 
-# IDE
 .vscode/
 .idea/
 
-# Operating system
 .DS_Store
 Thumbs.db
 
-# Generated files
 project_structure.txt

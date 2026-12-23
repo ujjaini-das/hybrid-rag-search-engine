@@ -1,3 +1,4 @@
+
 import os
 import json
 from pathlib import Path
@@ -8,12 +9,17 @@ from fastapi.middleware.cors import CORSMiddleware
 
 load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
+from app.database.session import initialize_database
 from app.routes.search import router as search_router
 from app.routes.stream import router as stream_router
+from app.routes.business_intelligence import (
+    router as business_intelligence_router,
+)
+
 app = FastAPI(
     title="Hybrid RAG Search Engine",
-    description="AI-powered hybrid document search and question answering",
-    version="1.0.0"
+    description="Hybrid document search and business intelligence platform",
+    version="1.1.0",
 )
 
 frontend_url = os.getenv("FRONTEND_URL", "http://localhost:5173")
@@ -29,8 +35,13 @@ app.add_middleware(
     allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
-    allow_headers=["*"]
+    allow_headers=["*"],
 )
+
+
+@app.on_event("startup")
+def startup_event():
+    initialize_database()
 
 
 @app.middleware("http")
@@ -40,7 +51,9 @@ async def add_utf8_charset(request, call_next):
     content_type = response.headers.get("content-type", "")
 
     if content_type.startswith("application/json"):
-        response.headers["content-type"] = "application/json; charset=utf-8"
+        response.headers["content-type"] = (
+            "application/json; charset=utf-8"
+        )
 
     return response
 
@@ -66,7 +79,7 @@ def get_evaluation_results():
     if not evaluation_file.exists():
         raise HTTPException(
             status_code=404,
-            detail="Evaluation results file not found"
+            detail="Evaluation results file not found",
         )
 
     try:
@@ -75,9 +88,14 @@ def get_evaluation_results():
     except json.JSONDecodeError:
         raise HTTPException(
             status_code=500,
-            detail="Evaluation results file contains invalid JSON"
+            detail="Evaluation results file contains invalid JSON",
         )
 
 
 app.include_router(search_router, prefix="/api", tags=["Search"])
 app.include_router(stream_router, prefix="/api", tags=["Streaming"])
+app.include_router(
+    business_intelligence_router,
+    prefix="/api/business-intelligence",
+    tags=["Business Intelligence"],
+)
